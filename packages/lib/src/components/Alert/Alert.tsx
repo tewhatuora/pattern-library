@@ -69,7 +69,7 @@ export const Alert = ({ variant, children, alternativeIcon, onClose, ...boxProps
     >
       <Box className={styles.contentWrapper}>
         <Icon className={styles.icon} icon={alternativeIcon || iconMap[variant]} variant="functionalIcons" />
-        <Text>{children}</Text>
+        <Text className={styles.text}>{children}</Text>
       </Box>
       {!!onClose && <CloseButton className={styles.closeButton} onClose={handleClose} />}
     </Box>
