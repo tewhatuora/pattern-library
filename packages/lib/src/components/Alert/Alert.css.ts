@@ -1,4 +1,4 @@
-import { style } from '@vanilla-extract/css';
+import { StyleRule, style } from '@vanilla-extract/css';
 import { RecipeVariants, recipe } from '@vanilla-extract/recipes';
 
 import { responsiveStyle } from '../../css/responsiveStyle';
@@ -85,6 +85,22 @@ export const contentWrapper = style([
     },
   }),
 ]);
+
+/**
+ * Centres the capitals on the icon, whatever the brand font's ascent and descent.
+ * The line box is trimmed to cap height and baseline, then equal padding puts back the height a line would
+ * have had, so the Alert keeps its size and the cap centre lands on the box centre the flex layout aligns.
+ * Browsers without `text-box` (Firefox at the time of writing) keep the untrimmed line box.
+ * Cast because csstype doesn't know `textBox` yet.
+ */
+export const text = style({
+  '@supports': {
+    '(text-box: trim-both cap alphabetic)': {
+      textBox: 'trim-both cap alphabetic',
+      paddingBlock: 'calc((1lh - 1cap) / 2)',
+    },
+  },
+} as StyleRule);
 
 export const closeButton = style({
   color: 'currentColor',
