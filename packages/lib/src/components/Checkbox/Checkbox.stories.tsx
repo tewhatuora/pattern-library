@@ -1,3 +1,5 @@
+import { useArgs } from 'storybook/preview-api';
+
 import { Checkbox, CheckboxProps } from './Checkbox';
 import DocsPage from '../../../utils/DocsPage';
 import { Variant, VariantSections, Variants } from '../../../../../stories/components';
@@ -132,49 +134,66 @@ export const Overview = () => (
 );
 Overview.parameters = { controls: { disable: true } };
 
+/** The playground: every prop has a control, and clicking the Checkbox updates the `checked` control. */
 export const Default = (args: CheckboxProps) => {
-  return <Checkbox {...args} />;
+  const [, updateArgs] = useArgs();
+  const handleCheckedChange = (checked: boolean) => {
+    updateArgs({ checked });
+    args.onCheckedChange?.(checked);
+  };
+
+  return <Checkbox {...args} onCheckedChange={handleCheckedChange} />;
 };
 
-export const Checked = (args: CheckboxProps) => <Checkbox {...args} />;
-Checked.args = {
-  checked: true,
-  label: 'Checked',
-};
-export const Indeterminate = (args: CheckboxProps) => <Checkbox {...args} />;
-Indeterminate.args = {
-  checked: true,
-  indeterminate: true,
-  label: 'Indeterminate',
-};
-export const Disabled = (args: CheckboxProps) => <Checkbox {...args} />;
-Disabled.args = {
-  disabled: true,
-  label: 'Disabled',
-};
-Disabled.parameters = {
-  a11y: {
-    // Disabled controls and their labels are exempt from WCAG contrast (1.4.3 inactive components).
-    config: { rules: [{ id: 'color-contrast', enabled: false }] },
+export const Checked = {
+  render: Default,
+  args: {
+    checked: true,
+    label: 'Checked',
   },
 };
-export const CheckedAndDisabled = (args: CheckboxProps) => <Checkbox {...args} />;
-CheckedAndDisabled.args = {
-  disabled: true,
-  checked: true,
-  heading: 'Checked',
-  label: 'Disabled',
-};
-CheckedAndDisabled.parameters = {
-  a11y: {
-    // Disabled controls and their labels are exempt from WCAG contrast (1.4.3 inactive components).
-    config: { rules: [{ id: 'color-contrast', enabled: false }] },
+export const Indeterminate = {
+  render: Default,
+  args: {
+    checked: true,
+    indeterminate: true,
+    label: 'Indeterminate',
   },
 };
-export const Error = (args: CheckboxProps) => <Checkbox {...args} />;
-Error.args = {
-  error: true,
-  label: 'Error',
+export const Disabled = {
+  render: Default,
+  args: {
+    disabled: true,
+    label: 'Disabled',
+  },
+  parameters: {
+    a11y: {
+      // Disabled controls and their labels are exempt from WCAG contrast (1.4.3 inactive components).
+      config: { rules: [{ id: 'color-contrast', enabled: false }] },
+    },
+  },
+};
+export const CheckedAndDisabled = {
+  render: Default,
+  args: {
+    disabled: true,
+    checked: true,
+    heading: 'Checked',
+    label: 'Disabled',
+  },
+  parameters: {
+    a11y: {
+      // Disabled controls and their labels are exempt from WCAG contrast (1.4.3 inactive components).
+      config: { rules: [{ id: 'color-contrast', enabled: false }] },
+    },
+  },
+};
+export const Error = {
+  render: Default,
+  args: {
+    error: true,
+    label: 'Error',
+  },
 };
 
 Default.args = {
