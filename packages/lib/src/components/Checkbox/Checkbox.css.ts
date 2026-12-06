@@ -87,9 +87,12 @@ export const indicator = style({
 });
 
 globalStyle(`${indicator} > svg`, {
-  width: rem(12),
   fill: 'currentColor',
 });
+
+// Each width is its SVG's viewBox width, so the icon draws at the size it was drawn in the design
+export const tickIcon = style({ width: rem(14) });
+export const indeterminateIcon = style({ width: rem(12) });
 
 globalStyle(`${checkbox}:not([data-state="unchecked"]):hover ${indicator}`, {
   color: vars.color.semantic.icons.dark,

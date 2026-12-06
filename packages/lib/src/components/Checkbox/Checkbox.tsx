@@ -85,7 +85,11 @@ export const Checkbox = ({
         onCheckedChange={onCheckedChange}
       >
         <CheckboxPrimitive.Indicator className={styles.indicator}>
-          {checked && indeterminate ? <IndeterminateIconEl /> : <TickIconEl />}
+          {checked && indeterminate ? (
+            <IndeterminateIconEl className={styles.indeterminateIcon} />
+          ) : (
+            <TickIconEl className={styles.tickIcon} />
+          )}
         </CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
       <Label className={styles.label} htmlFor={id}>
