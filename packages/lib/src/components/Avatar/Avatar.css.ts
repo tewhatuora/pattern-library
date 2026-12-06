@@ -1,4 +1,4 @@
-import { style, styleVariants } from '@vanilla-extract/css';
+import { StyleRule, style, styleVariants } from '@vanilla-extract/css';
 
 import { rem } from '@/src/css/helpers';
 
@@ -32,11 +32,21 @@ export const avatarSize = styleVariants({
   },
 });
 
+/**
+ * Trims the line box to cap height and baseline so the flex centring centres the capital itself,
+ * whatever the brand font's ascent and descent.
+ * Browsers without `text-box` (Firefox at the time of writing) keep the untrimmed line box.
+ * Cast because csstype doesn't know `textBox` yet.
+ */
+const trimToCap = {
+  '@supports': {
+    '(text-box: trim-both cap alphabetic)': {
+      textBox: 'trim-both cap alphabetic',
+    },
+  },
+} as StyleRule;
+
 export const initial = styleVariants({
-  small: {
-    fontSize: vars.textSize.medium.mobile.fontSize,
-  },
-  large: {
-    fontSize: vars.textSize.large.tablet.fontSize,
-  },
+  small: [trimToCap, { fontSize: vars.textSize.medium.mobile.fontSize }],
+  large: [trimToCap, { fontSize: vars.textSize.large.tablet.fontSize }],
 });
