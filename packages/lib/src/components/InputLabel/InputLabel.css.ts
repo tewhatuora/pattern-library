@@ -6,12 +6,18 @@ import { responsiveStyle } from '../../css/responsiveStyle';
 import { vars } from '../../themes/vars.css';
 import { icon as buttonIcon } from '../Button/Button.css';
 
-export const wrapper = style({
-  display: 'grid',
-  gridTemplateColumns: '1fr auto',
-  columnGap: vars.space.xsmall.mobile,
-  color: vars.color.semantic.text.copy.dark,
-});
+export const wrapper = style([
+  responsiveStyle({
+    mobile: { marginBottom: calc.divide(vars.space.xsmall.mobile, 2) },
+    tablet: { marginBottom: calc.divide(vars.space.xsmall.tablet, 2) },
+  }),
+  {
+    display: 'grid',
+    gridTemplateColumns: '1fr auto',
+    columnGap: vars.space.xsmall.mobile,
+    color: vars.color.semantic.text.copy.dark,
+  },
+]);
 
 export const labelElement = style({
   display: 'contents',
