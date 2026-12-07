@@ -2,6 +2,7 @@ import { StyleRule, style } from '@vanilla-extract/css';
 import { RecipeVariants, recipe } from '@vanilla-extract/recipes';
 
 import { responsiveStyle } from '../../css/responsiveStyle';
+import { centreOnFirstLine } from '../../css/helpers';
 
 import { atoms } from '../../css/atoms/atoms';
 
@@ -32,7 +33,7 @@ export const variants = recipe({
   base: style([
     atoms({
       display: 'flex',
-      alignItems: 'center',
+      alignItems: 'flexStart',
       justifyContent: 'spaceBetween',
       borderRadius: 'standard',
     }),
@@ -61,20 +62,27 @@ export const variants = recipe({
 
 export type Variants = RecipeVariants<typeof variants>;
 
-export const icon = style({
-  flexShrink: 0,
-  selectors: {
-    '&&': {
-      width: vars.space.small.tablet,
-      height: vars.space.small.tablet,
+/** Icons stay level with the first line of the message when it wraps. */
+export const icon = style([
+  {
+    flexShrink: 0,
+    selectors: {
+      '&&': {
+        width: vars.space.small.tablet,
+        height: vars.space.small.tablet,
+      },
     },
   },
-});
+  responsiveStyle({
+    mobile: { marginTop: centreOnFirstLine(vars.textSize.medium.mobile.lineHeight, vars.space.small.tablet) },
+    tablet: { marginTop: centreOnFirstLine(vars.textSize.medium.tablet.lineHeight, vars.space.small.tablet) },
+  }),
+]);
 
 export const contentWrapper = style([
   {
     display: 'flex',
-    alignItems: 'center',
+    alignItems: 'flex-start',
   },
   responsiveStyle({
     mobile: {
@@ -102,6 +110,14 @@ export const text = style({
   },
 } as StyleRule);
 
-export const closeButton = style({
-  color: 'currentColor',
-});
+/** Sized by the `functionalIcons` variant, which is smaller on mobile. */
+export const closeButton = style([
+  {
+    color: 'currentColor',
+    flexShrink: 0,
+  },
+  responsiveStyle({
+    mobile: { marginTop: centreOnFirstLine(vars.textSize.medium.mobile.lineHeight, vars.space.xsmall.tablet) },
+    tablet: { marginTop: centreOnFirstLine(vars.textSize.medium.tablet.lineHeight, vars.space.small.tablet) },
+  }),
+]);

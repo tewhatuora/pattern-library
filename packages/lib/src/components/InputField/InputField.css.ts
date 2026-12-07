@@ -168,6 +168,12 @@ globalStyle(`${input.phone} input${inputBase}`, {
   borderBottomLeftRadius: '0',
 });
 
+// The country dropdown is positioned, so it paints over the left edge of the input's focus ring: lift the input above it
+globalStyle(`${input.phone} input${inputBase}:focus`, {
+  position: 'relative',
+  zIndex: 1,
+});
+
 globalStyle(`${input.phone} select${inputBase}`, {
   borderTopRightRadius: '0',
   borderBottomRightRadius: '0',

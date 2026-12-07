@@ -13,8 +13,9 @@ export const chevron = style([
     top: '50%',
     transform: 'translateY(-50%)',
     color: vars.color.semantic.icons.dark,
-    cursor: 'pointer',
     zIndex: 2,
+    // Clicks pass through to the select, so clicking the chevron opens it
+    pointerEvents: 'none',
   },
   responsiveStyle({
     mobile: {

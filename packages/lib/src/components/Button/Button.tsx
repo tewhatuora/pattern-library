@@ -11,6 +11,7 @@ import { UseTextProps } from '../../hooks/typography';
 import { IconType } from '../Icon/icons';
 import fontWeightForButton from '../../utils/fontWeightForButton';
 
+import * as iconStyles from '../Icon/Icon.css';
 import * as styles from './Button.css';
 
 export const ButtonStyles = styles;
@@ -84,6 +85,11 @@ export const Button = forwardRef((props: ButtonProps, ref: Ref<HTMLButtonElement
     onPress?.(e);
   };
 
+  // An empty box the size of the icon, on the other side of the label, so the label stays centred as in the design.
+  // The inline link variant hugs its content, so it needs none.
+  const showSpacer = !!icon && !!children && variant !== 'link';
+  const spacerClassName = iconStyles.variants({ variant: 'functionalIcons' });
+
   return (
     <ButtonRoot
       as={as}
@@ -104,6 +110,10 @@ export const Button = forwardRef((props: ButtonProps, ref: Ref<HTMLButtonElement
         <Icon className={styles.icon['left']} icon={icon} variant="functionalIcons" />
       )}
 
+      {showSpacer && iconPosition === 'right' && (
+        <span aria-hidden className={clsx(spacerClassName, styles.icon['left'])} />
+      )}
+
       {!!children && (
         <Text className={variant === 'link' ? undefined : styles.label} size="medium" weight={weight}>
           {children}
@@ -112,6 +122,10 @@ export const Button = forwardRef((props: ButtonProps, ref: Ref<HTMLButtonElement
 
       {!!icon && iconPosition === 'right' && (
         <Icon className={styles.icon['right']} icon={icon} variant="functionalIcons" />
+      )}
+
+      {showSpacer && iconPosition === 'left' && (
+        <span aria-hidden className={clsx(spacerClassName, styles.icon['right'])} />
       )}
     </ButtonRoot>
   );

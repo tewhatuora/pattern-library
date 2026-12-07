@@ -6,6 +6,7 @@ import { Icon } from '../Icon/Icon';
 import { IconType } from '../Icon/icons';
 import { Text } from '../Text/Text';
 
+import * as iconStyles from '../Icon/Icon.css';
 import * as styles from './Tabs.css';
 
 export type TabsTriggerProps = {
@@ -31,6 +32,8 @@ export const Trigger = ({ children, value, className, icon, iconPosition = 'left
         <Text as="span" className={clsx(styles.label, className)} size="medium">
           {children}
         </Text>
+        {/* An empty box the size of the icon, on the other side of the label, so the label stays centred in the tab */}
+        {!!icon && <span aria-hidden className={iconStyles.variants({ variant: 'functionalIcons' })} />}
       </div>
     </RadixTabs.Trigger>
   );

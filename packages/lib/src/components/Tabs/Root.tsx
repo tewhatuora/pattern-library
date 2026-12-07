@@ -1,8 +1,11 @@
-import { RefAttributes } from 'react';
+import { RefAttributes, useContext } from 'react';
 import * as RadixTabs from '@radix-ui/react-tabs';
+import { assignInlineVars } from '@vanilla-extract/dynamic';
 
 import { ChildrenOfType } from '../../types/index';
-import { Stack } from '../Stack/Stack';
+import { BreakpointContext } from '../ThemeProvider/BreakpointContext';
+import { vars } from '../../themes/vars.css';
+import * as styles from './Tabs.css';
 import { Content, TabsContentProps } from './Content';
 import { List, TabsListProps } from './List';
 
@@ -42,17 +45,21 @@ export type TabsRootProps = {
  *   <Tabs.Content value="history">History content</Tabs.Content>
  * </Tabs.Root>
  */
-export const Root = ({ className, space, children, ...rest }: TabsRootProps) => {
+export const Root = ({ className, space, children, style, ...rest }: TabsRootProps) => {
+  const breakpoint = useContext(BreakpointContext) === 'mobile' ? 'mobile' : 'tablet';
+
   return (
-    <RadixTabs.Root className={className} {...rest}>
-      <Stack space={space}>
-        <AllowedChildren
-          errorMessage="Only Tabs.List and Tabs.Content components are allowed as children of Tabs.Root."
-          types={[List, Content]}
-        >
-          {children}
-        </AllowedChildren>
-      </Stack>
+    <RadixTabs.Root
+      className={className}
+      style={{ ...assignInlineVars({ [styles.spaceVar]: vars.space[space][breakpoint] }), ...style }}
+      {...rest}
+    >
+      <AllowedChildren
+        errorMessage="Only Tabs.List and Tabs.Content components are allowed as children of Tabs.Root."
+        types={[List, Content]}
+      >
+        {children}
+      </AllowedChildren>
     </RadixTabs.Root>
   );
 };

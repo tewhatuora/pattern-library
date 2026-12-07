@@ -85,11 +85,10 @@ export const buttonVariants = {
     ],
     selected: [
       buttonComponentVariants({ variant: 'primary' }),
+      // Hover and focus colours come from the primary button. Overriding the hover colour here gave dark text on
+      // the dark focus background when hovering the button just clicked.
       {
         color: vars.color.semantic.text.copy.light,
-        ':hover': {
-          color: vars.color.semantic.button.primary.content.hover,
-        },
       },
     ],
   },

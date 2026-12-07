@@ -168,7 +168,8 @@ export const icon = recipe({
 
 export const headerContainer = style({
   display: 'flex',
-  alignItems: 'center',
+  // Keeps the icon on the first line when the text wraps
+  alignItems: 'flex-start',
 });
 
 export const chevron = recipe({

@@ -113,12 +113,12 @@ export const headingContainer = style([
   responsiveStyle({
     mobile: {
       flexDirection: 'column-reverse',
-      marginBottom: 0,
+      marginBottom: vars.space.small.mobile,
     },
     tablet: {
       flexDirection: 'row',
       alignItems: 'center',
-      marginBottom: 0,
+      marginBottom: vars.space.xsmall.tablet,
     },
   }),
 ]);

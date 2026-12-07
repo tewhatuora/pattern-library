@@ -1,4 +1,4 @@
-import { FocusEvent, useEffect, useRef, useState } from 'react';
+import { FocusEvent, forwardRef, useEffect, useRef, useState } from 'react';
 
 import { InputPhone, InputPhoneOnChangeFn, InputPhoneProps } from './InputPhone';
 import icons from '../Icon/icons';
@@ -130,15 +130,33 @@ export default {
   },
 };
 
+/**
+ * InputPhone is controlled only, so keep the number in state: typing and the clear button then work in the stories.
+ * `value` is the starting number.
+ */
+const InteractiveInputPhone = forwardRef<HTMLInputElement, InputPhoneProps>(
+  ({ value: initialValue, onChange, ...props }, ref) => {
+    const [value, setValue] = useState<string | undefined>(initialValue);
+
+    const handleChange: InputPhoneOnChangeFn = (newValue) => {
+      setValue(newValue);
+      onChange?.(newValue);
+    };
+
+    return <InputPhone {...props} ref={ref} value={value} onChange={handleChange} />;
+  },
+);
+InteractiveInputPhone.displayName = 'InteractiveInputPhone';
+
 // Each field gets its own id and name, as they're shown together
 export const Overview = () => (
   <VariantSections>
     <Variants minWidth="280px">
       <Variant label="Empty">
-        <InputPhone id="phone-empty" label="Mobile number" name="phone-empty" />
+        <InteractiveInputPhone id="phone-empty" label="Mobile number" name="phone-empty" />
       </Variant>
       <Variant label="Placeholder and helper text">
-        <InputPhone
+        <InteractiveInputPhone
           helperText="We'll text you a code"
           id="phone-placeholder"
           label="Mobile number"
@@ -147,10 +165,10 @@ export const Overview = () => (
         />
       </Variant>
       <Variant label="Filled">
-        <InputPhone id="phone-filled" label="Mobile number" name="phone-filled" value="+6421123456" />
+        <InteractiveInputPhone id="phone-filled" label="Mobile number" name="phone-filled" value="+6421123456" />
       </Variant>
       <Variant label="Subheading, tertiary label, required">
-        <InputPhone
+        <InteractiveInputPhone
           id="phone-required"
           label="Mobile number"
           name="phone-required"
@@ -163,10 +181,10 @@ export const Overview = () => (
     </Variants>
     <Variants minWidth="280px" title="Countries and formats">
       <Variant label="Another country">
-        <InputPhone id="phone-us" label="Mobile number" name="phone-us" value="+14155551234" />
+        <InteractiveInputPhone id="phone-us" label="Mobile number" name="phone-us" value="+14155551234" />
       </Variant>
       <Variant label="International format">
-        <InputPhone
+        <InteractiveInputPhone
           id="phone-international"
           international
           label="Mobile number"
@@ -175,12 +193,18 @@ export const Overview = () => (
         />
       </Variant>
       <Variant label="Clearable">
-        <InputPhone clearable id="phone-clearable" label="Mobile number" name="phone-clearable" value="+6421123456" />
+        <InteractiveInputPhone
+          clearable
+          id="phone-clearable"
+          label="Mobile number"
+          name="phone-clearable"
+          value="+6421123456"
+        />
       </Variant>
     </Variants>
     <Variants minWidth="280px" title="States">
       <Variant label="Error">
-        <InputPhone
+        <InteractiveInputPhone
           errorMessage="Enter a valid phone number"
           id="phone-error"
           label="Mobile number"
@@ -189,12 +213,18 @@ export const Overview = () => (
         />
       </Variant>
       <Variant label="Disabled">
-        <InputPhone disabled id="phone-disabled" label="Mobile number" name="phone-disabled" value="+6421123456" />
+        <InteractiveInputPhone
+          disabled
+          id="phone-disabled"
+          label="Mobile number"
+          name="phone-disabled"
+          value="+6421123456"
+        />
       </Variant>
     </Variants>
     <Variants minWidth="280px" title="Long content">
       <Variant label="Long label">
-        <InputPhone
+        <InteractiveInputPhone
           helperText="We'll only use this to send you reminders about your appointments and results"
           id="phone-long"
           label="Which mobile number should we text appointment reminders to?"
@@ -207,15 +237,7 @@ export const Overview = () => (
 );
 Overview.parameters = { controls: { disable: true } };
 
-export const Default = (args: InputPhoneProps) => {
-  const [value, setValue] = useState<string | undefined>('');
-
-  const handleChange: InputPhoneOnChangeFn = (value: string | undefined) => {
-    setValue(value);
-  };
-
-  return <InputPhone {...args} value={value} onChange={handleChange} />;
-};
+export const Default = (args: InputPhoneProps) => <InteractiveInputPhone {...args} value="" />;
 
 /**
  * Example with forwarding a ref, and using it
@@ -230,16 +252,16 @@ export const WithFocus = (args: InputPhoneProps) => {
     ref?.current?.focus();
   }, [ref]);
 
-  return <InputPhone {...args} ref={ref} value="+6421123456" />;
+  return <InteractiveInputPhone {...args} ref={ref} value="+6421123456" />;
 };
 
-export const Filled = (args: InputPhoneProps) => <InputPhone {...args} value="+6421123456" />;
-export const USExample = (args: InputPhoneProps) => <InputPhone {...args} value="+1(415) 555-1234" />;
-export const InternationalExample = (args: InputPhoneProps) => <InputPhone {...args} value="ZZ 123456" />;
+export const Filled = (args: InputPhoneProps) => <InteractiveInputPhone {...args} value="+6421123456" />;
+export const USExample = (args: InputPhoneProps) => <InteractiveInputPhone {...args} value="+1(415) 555-1234" />;
+export const InternationalExample = (args: InputPhoneProps) => <InteractiveInputPhone {...args} value="ZZ 123456" />;
 export const Error = (args: InputPhoneProps) => (
-  <InputPhone {...args} errorMessage="Please enter a valid phone number" value="+6421123456" />
+  <InteractiveInputPhone {...args} errorMessage="Please enter a valid phone number" value="+6421123456" />
 );
-export const Disabled = (args: InputPhoneProps) => <InputPhone {...args} disabled value="+6421123456" />;
+export const Disabled = (args: InputPhoneProps) => <InteractiveInputPhone {...args} disabled value="+6421123456" />;
 
 export const OnFocusAndBlurEvent = (args: InputPhoneProps) => {
   const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
@@ -249,5 +271,5 @@ export const OnFocusAndBlurEvent = (args: InputPhoneProps) => {
   const handleFocus = (e: FocusEvent<HTMLInputElement>) => {
     e.target.style.backgroundColor = 'yellow';
   };
-  return <InputPhone {...args} value="+6421123456" onBlur={handleBlur} onFocus={handleFocus} />;
+  return <InteractiveInputPhone {...args} value="+6421123456" onBlur={handleBlur} onFocus={handleFocus} />;
 };

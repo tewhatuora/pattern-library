@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
 
 import { Checkbox, CheckboxProps } from './Checkbox';
@@ -80,6 +81,18 @@ export default {
 // Each Checkbox needs a unique id, as its label is linked to it
 const overviewId = (label: string) => `checkbox-overview-${label.toLowerCase().replace(/\W+/g, '-')}`;
 
+/** Holds its own state so the Overview checkboxes can be toggled. Clicking an indeterminate one makes it checked. */
+const OverviewCheckbox = (props: CheckboxProps) => {
+  const [checked, setChecked] = useState(props.checked);
+  const [indeterminate, setIndeterminate] = useState(props.indeterminate);
+  const handleCheckedChange = (value: boolean) => {
+    setChecked(value);
+    setIndeterminate(false);
+  };
+
+  return <Checkbox {...props} checked={checked} indeterminate={indeterminate} onCheckedChange={handleCheckedChange} />;
+};
+
 const states = [
   { label: 'Unchecked', checked: false },
   { label: 'Checked', checked: true },
@@ -91,38 +104,44 @@ export const Overview = () => (
     <Variants>
       {states.map((state) => (
         <Variant key={state.label} label={state.label}>
-          <Checkbox {...state} id={overviewId(state.label)} />
+          <OverviewCheckbox {...state} id={overviewId(state.label)} />
         </Variant>
       ))}
     </Variants>
     <Variants title="Disabled">
       {states.map((state) => (
         <Variant key={state.label} label={state.label}>
-          <Checkbox {...state} disabled id={overviewId(`Disabled ${state.label}`)} />
+          <OverviewCheckbox {...state} disabled id={overviewId(`Disabled ${state.label}`)} />
         </Variant>
       ))}
     </Variants>
     <Variants title="Error">
       {states.map((state) => (
         <Variant key={state.label} label={state.label}>
-          <Checkbox {...state} error id={overviewId(`Error ${state.label}`)} />
+          <OverviewCheckbox {...state} error id={overviewId(`Error ${state.label}`)} />
         </Variant>
       ))}
     </Variants>
     <Variants title="Heading and required">
       <Variant label="With heading">
-        <Checkbox checked={false} heading="Heading" id={overviewId('With heading')} label="Label" />
+        <OverviewCheckbox checked={false} heading="Heading" id={overviewId('With heading')} label="Label" />
       </Variant>
       <Variant label="Required">
-        <Checkbox checked={false} id={overviewId('Required')} label="Label" required />
+        <OverviewCheckbox checked={false} id={overviewId('Required')} label="Label" required />
       </Variant>
       <Variant label="Required with heading">
-        <Checkbox checked={false} heading="Heading" id={overviewId('Required with heading')} label="Label" required />
+        <OverviewCheckbox
+          checked={false}
+          heading="Heading"
+          id={overviewId('Required with heading')}
+          label="Label"
+          required
+        />
       </Variant>
     </Variants>
     <Variants minWidth="280px" title="Long label">
       <Variant label="Wraps beside the checkbox">
-        <Checkbox
+        <OverviewCheckbox
           checked
           heading="A heading that is long enough to wrap"
           id={overviewId('Long label')}
@@ -138,7 +157,8 @@ Overview.parameters = { controls: { disable: true } };
 export const Default = (args: CheckboxProps) => {
   const [, updateArgs] = useArgs();
   const handleCheckedChange = (checked: boolean) => {
-    updateArgs({ checked });
+    // Radix reports true when an indeterminate Checkbox is clicked, so clear indeterminate or it stays mixed
+    updateArgs({ checked, indeterminate: false });
     args.onCheckedChange?.(checked);
   };
 

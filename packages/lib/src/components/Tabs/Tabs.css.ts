@@ -9,9 +9,12 @@ import { vars } from '../../themes/vars.css';
 
 const barHeightVar = createVar();
 
+export const spaceVar = createVar();
+
 // More tabs than fit scroll sideways, as the design specifies, rather than widening the page
 export const container = style({
   overflowX: 'auto',
+  marginBottom: spaceVar,
 });
 
 export const list = style({
@@ -27,7 +30,7 @@ export const button = style({
   position: 'relative',
   backgroundColor: 'transparent',
   border: 'none',
-  padding: `${rem(6)} ${rem(16)}`,
+  padding: rem(16),
   cursor: 'pointer',
   whiteSpace: 'nowrap',
   color: vars.color.semantic.controls.content.dark,
@@ -69,14 +72,12 @@ export const button = style({
   },
 });
 
-const iconContainerBase = style({ display: 'flex', alignItems: 'center', gap: rem(4) });
+const iconContainerBase = style({ display: 'flex', alignItems: 'center', gap: rem(8) });
 export const iconContainer = styleVariants({
   left: [iconContainerBase, { flexDirection: 'row' }],
   right: [iconContainerBase, { flexDirection: 'row-reverse' }],
 });
 
 export const label = style({
-  lineHeight: 1, // Reduces unnecessary vertical space that made the padding look weird
-  padding: `${rem(10)} 0`, // Add vertical padding so the bottom border is the same distance from the text whether there's an icon or not.
   fontWeight: 'inherit',
 });

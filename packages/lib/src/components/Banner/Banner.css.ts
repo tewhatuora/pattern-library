@@ -100,7 +100,7 @@ export const childrenWrapper = style([
 export const bannerInner = style([
   atoms({
     display: 'flex',
-    alignItems: 'center',
+    alignItems: 'flexStart',
   }),
   responsiveStyle({
     mobile: {
