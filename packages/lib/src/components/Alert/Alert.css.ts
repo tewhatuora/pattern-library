@@ -1,7 +1,8 @@
-import { style } from '@vanilla-extract/css';
+import { StyleRule, style } from '@vanilla-extract/css';
 import { RecipeVariants, recipe } from '@vanilla-extract/recipes';
 
 import { responsiveStyle } from '../../css/responsiveStyle';
+import { centreOnFirstLine } from '../../css/helpers';
 
 import { atoms } from '../../css/atoms/atoms';
 
@@ -32,7 +33,7 @@ export const variants = recipe({
   base: style([
     atoms({
       display: 'flex',
-      alignItems: 'center',
+      alignItems: 'flexStart',
       justifyContent: 'spaceBetween',
       borderRadius: 'standard',
     }),
@@ -61,20 +62,27 @@ export const variants = recipe({
 
 export type Variants = RecipeVariants<typeof variants>;
 
-export const icon = style({
-  flexShrink: 0,
-  selectors: {
-    '&&': {
-      width: vars.space.small.tablet,
-      height: vars.space.small.tablet,
+/** Icons stay level with the first line of the message when it wraps. */
+export const icon = style([
+  {
+    flexShrink: 0,
+    selectors: {
+      '&&': {
+        width: vars.space.small.tablet,
+        height: vars.space.small.tablet,
+      },
     },
   },
-});
+  responsiveStyle({
+    mobile: { marginTop: centreOnFirstLine(vars.textSize.medium.mobile.lineHeight, vars.space.small.tablet) },
+    tablet: { marginTop: centreOnFirstLine(vars.textSize.medium.tablet.lineHeight, vars.space.small.tablet) },
+  }),
+]);
 
 export const contentWrapper = style([
   {
     display: 'flex',
-    alignItems: 'center',
+    alignItems: 'flex-start',
   },
   responsiveStyle({
     mobile: {
@@ -86,6 +94,30 @@ export const contentWrapper = style([
   }),
 ]);
 
-export const closeButton = style({
-  color: 'currentColor',
-});
+/**
+ * Centres the capitals on the icon, whatever the brand font's ascent and descent.
+ * The line box is trimmed to cap height and baseline, then equal padding puts back the height a line would
+ * have had, so the Alert keeps its size and the cap centre lands on the box centre the flex layout aligns.
+ * Browsers without `text-box` (Firefox at the time of writing) keep the untrimmed line box.
+ * Cast because csstype doesn't know `textBox` yet.
+ */
+export const text = style({
+  '@supports': {
+    '(text-box: trim-both cap alphabetic)': {
+      textBox: 'trim-both cap alphabetic',
+      paddingBlock: 'calc((1lh - 1cap) / 2)',
+    },
+  },
+} as StyleRule);
+
+/** Sized by the `functionalIcons` variant, which is smaller on mobile. */
+export const closeButton = style([
+  {
+    color: 'currentColor',
+    flexShrink: 0,
+  },
+  responsiveStyle({
+    mobile: { marginTop: centreOnFirstLine(vars.textSize.medium.mobile.lineHeight, vars.space.xsmall.tablet) },
+    tablet: { marginTop: centreOnFirstLine(vars.textSize.medium.tablet.lineHeight, vars.space.small.tablet) },
+  }),
+]);

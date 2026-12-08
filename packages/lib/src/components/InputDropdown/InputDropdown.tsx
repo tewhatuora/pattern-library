@@ -8,7 +8,6 @@ import {
   forwardRef,
   useCallback,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 import { useField } from '@react-aria/label';
@@ -117,7 +116,6 @@ export const InputDropdown = forwardRef<HTMLSelectElement, InputDropdownProps>(
     }: InputDropdownProps,
     ref: ForwardedRef<HTMLSelectElement>,
   ) => {
-    const containerRef = useRef<HTMLDivElement | null>(null);
     const textSizeClasses = useText({ size: 'medium', weight: 'regular' });
     const { labelProps, fieldProps, descriptionProps, errorMessageProps } = useField({
       id,
@@ -181,10 +179,6 @@ export const InputDropdown = forwardRef<HTMLSelectElement, InputDropdownProps>(
 
     const invalid = error || !!errorMessage ? 'true' : 'false';
 
-    const handleClickIcon = useCallback(() => {
-      containerRef?.current?.querySelector('select')?.focus();
-    }, [containerRef]);
-
     return (
       <div>
         <InputLabel
@@ -202,7 +196,7 @@ export const InputDropdown = forwardRef<HTMLSelectElement, InputDropdownProps>(
           tertiaryLabelTooltip={tertiaryLabelTooltip}
           onTertiaryLabelClick={onTertiaryLabelClick}
         />
-        <div className={fieldStyles.field} ref={containerRef}>
+        <div className={fieldStyles.field}>
           <select
             id={id}
             {...fieldProps}
@@ -230,13 +224,7 @@ export const InputDropdown = forwardRef<HTMLSelectElement, InputDropdownProps>(
             {optionEls}
           </select>
           {shouldShowPlaceholder && <Text className={styles.placeholder}>{placeholder}</Text>}
-          <Icon
-            aria-hidden="true"
-            className={styles.chevron}
-            icon="chevron_down"
-            variant="functionalIcons"
-            onClick={handleClickIcon}
-          />
+          <Icon aria-hidden="true" className={styles.chevron} icon="chevron_down" variant="functionalIcons" />
         </div>
         <InputMessage
           descriptionProps={{ ...consumerDescriptionProps, ...descriptionProps }}

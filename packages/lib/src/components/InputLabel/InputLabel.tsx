@@ -140,6 +140,10 @@ export const InputLabel = ({
     disabled,
   ]);
 
+  if (!label && !subheading && !tertiaryLabel) {
+    return null;
+  }
+
   return (
     <Box className={styles.wrapper}>
       <Box as={as} className={styles.labelElement} htmlFor={htmlFor || labelProps?.htmlFor} id={labelProps?.id}>

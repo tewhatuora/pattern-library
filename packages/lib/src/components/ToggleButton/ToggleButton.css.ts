@@ -16,6 +16,7 @@ export const group = style({
 export const buttonText = style({
   paddingLeft: rem(4),
   paddingRight: rem(4),
+  lineHeight: 1.3,
 });
 
 export const button = style([
@@ -75,6 +76,13 @@ export const button = style([
         borderColor: vars.color.semantic.button.primary.border.disabled,
       },
     },
+  },
+  // No design for wrapped labels: horizontal padding keeps them clear of the rounded ends
+  {
+    boxSizing: 'border-box',
+    alignItems: 'center',
+    textAlign: 'center',
+    paddingInline: vars.space.small.mobile,
   },
   responsiveStyle({
     mobile: {

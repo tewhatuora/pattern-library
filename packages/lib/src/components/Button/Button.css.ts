@@ -89,7 +89,8 @@ export const buttonVariants = {
           backgroundColor: vars.color.semantic.button.primary.background.hover,
           borderColor: vars.color.semantic.button.primary.border.hover,
         },
-        ':focus': {
+        // Only for keyboard focus: a button clicked with the mouse keeps focus, and `:focus` would hide its hover colours
+        ':focus-visible': {
           color: vars.color.semantic.button.primary.content.normal,
           backgroundColor: vars.color.semantic.button.primary.background.focused,
           borderColor: vars.color.semantic.button.primary.border.focused,
@@ -121,7 +122,7 @@ export const buttonVariants = {
           backgroundColor: vars.color.semantic.button.secondary.background.hover,
           borderColor: vars.color.semantic.button.secondary.border.hover,
         },
-        ':focus': {
+        ':focus-visible': {
           color: vars.color.semantic.button.secondary.content.normal,
           backgroundColor: vars.color.semantic.button.secondary.background.focused,
           borderColor: vars.color.semantic.button.secondary.border.focused,
@@ -153,7 +154,7 @@ export const buttonVariants = {
           backgroundColor: vars.color.semantic.button.tertiary.background.hover,
           borderColor: vars.color.semantic.button.tertiary.border.hover,
         },
-        ':focus': {
+        ':focus-visible': {
           color: vars.color.semantic.button.tertiary.content.normal,
           backgroundColor: vars.color.semantic.button.tertiary.background.focused,
           borderColor: vars.color.semantic.button.tertiary.border.focused,

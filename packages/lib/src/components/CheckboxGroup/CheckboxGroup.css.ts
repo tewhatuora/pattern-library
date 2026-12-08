@@ -4,8 +4,7 @@ import { responsiveStyle } from '../../css/responsiveStyle';
 import { vars } from '../../themes/vars.css';
 
 export const container = style({
-  display: 'flex',
-  flexDirection: 'column',
+  display: 'block',
 });
 
 export const options = style(

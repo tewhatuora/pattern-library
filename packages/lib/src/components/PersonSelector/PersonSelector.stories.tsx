@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Meta } from '@storybook/react-vite';
+import { useArgs } from 'storybook/preview-api';
 
 import { PersonSelector, PersonSelectorProps } from './PersonSelector';
 import DocsPage from '../../../utils/DocsPage';
@@ -127,6 +128,13 @@ export const Overview = () => (
 );
 Overview.parameters = { controls: { disable: true } };
 
+/** The playground: every prop has a control, and choosing a person updates the `value` control. */
 export const Default = (args: PersonSelectorProps) => {
-  return <PersonSelector {...args} />;
+  const [, updateArgs] = useArgs();
+  const handleChange = (nhi: string) => {
+    updateArgs({ value: nhi });
+    args.onChange?.(nhi);
+  };
+
+  return <PersonSelector {...args} onChange={handleChange} />;
 };

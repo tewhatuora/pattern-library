@@ -76,6 +76,8 @@ export default {
     sticky: 'partial',
     delayDuration: 700,
     skipDelayDuration: 300,
+    // Also open on click, which is what people try first in Storybook (a click otherwise closes a Radix tooltip)
+    triggerOpenOnClick: true,
   },
   parameters: {
     docs: {
@@ -148,14 +150,14 @@ export const Overview = () => (
         </div>
       </Variant>
     </Variants>
-    <Variants minWidth="200px" title="Triggers (closed; hover or focus to open)">
+    <Variants minWidth="200px" title="Triggers (closed; hover or focus to open, or click the text and icon)">
       <Variant label="Text">
-        <Tooltip content="Tooltip on text">
+        <Tooltip content="Tooltip on text" triggerOpenOnClick>
           <Text>Trigger tooltip</Text>
         </Tooltip>
       </Variant>
       <Variant label="Icon">
-        <Tooltip content="Tooltip on an icon">
+        <Tooltip content="Tooltip on an icon" triggerOpenOnClick>
           <Icon alt="More information" color="primary100" icon="info" variant="functionalIcons" />
         </Tooltip>
       </Variant>
@@ -234,6 +236,8 @@ export const ButtonExample = (args: TooltipProps) => (
     <Button variant="primary">Trigger tooltip</Button>
   </Tooltip>
 );
+// Not triggerOpenOnClick: Button calls onClick from react-aria's onPress, so the tooltip can't stop the click closing it
+ButtonExample.args = { triggerOpenOnClick: false };
 
 export const AnchorLinkExample = (args: TooltipProps) => (
   <Tooltip {...args} triggerAsChild>
@@ -242,7 +246,8 @@ export const AnchorLinkExample = (args: TooltipProps) => (
 );
 
 // Explicit handler: the play function opens the tooltip, and Storybook fails a play function that calls an implicit action
-AnchorLinkExample.args = { onOpenChange: fn() };
+// Not triggerOpenOnClick: it calls preventDefault, which would stop the link navigating
+AnchorLinkExample.args = { onOpenChange: fn(), triggerOpenOnClick: false };
 
 /** The link forwards its ref, so the tooltip is positioned next to it rather than at the top left of the page */
 AnchorLinkExample.play = async ({ canvasElement }: { canvasElement: HTMLElement }) => {

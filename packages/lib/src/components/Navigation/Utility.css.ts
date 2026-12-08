@@ -53,12 +53,34 @@ const utilityLinkBase = style([
 ]);
 
 export const utilityLink = styleVariants({
-  light: [utilityLinkBase, {}],
+  // Styled as buttons, so they take the buttons' hover colours rather than the navigation link's, whose dark hover
+  // text was unreadable on the dark background
+  light: [
+    utilityLinkBase,
+    {
+      transitionProperty: 'color, background-color',
+      selectors: {
+        '&:hover': {
+          backgroundColor: vars.color.semantic.button.primary.background.hover,
+          color: vars.color.semantic.button.primary.content.hover,
+          textDecoration: 'none',
+        },
+      },
+    },
+  ],
   dark: [
     utilityLinkBase,
     {
       backgroundColor: vars.color.semantic.button.secondary.background.normal,
       color: vars.color.semantic.button.secondary.content.normal,
+      transitionProperty: 'color, background-color',
+      selectors: {
+        '&:hover': {
+          backgroundColor: vars.color.semantic.button.secondary.background.hover,
+          color: vars.color.semantic.button.secondary.content.hover,
+          textDecoration: 'none',
+        },
+      },
     },
   ],
 });

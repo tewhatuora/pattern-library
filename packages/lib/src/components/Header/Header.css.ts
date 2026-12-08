@@ -126,7 +126,9 @@ export const menuButtonVariant = styleVariants({
       backgroundColor: vars.color.semantic.button.primary.background.normal,
       color: vars.color.semantic.icons.light,
       selectors: {
+        // Same hover as a primary button: the hover icon colour is dark, so the background must lighten with it
         '&:hover': {
+          backgroundColor: vars.color.semantic.button.primary.background.hover,
           color: vars.color.semantic.button.primary.content.hover,
         },
       },

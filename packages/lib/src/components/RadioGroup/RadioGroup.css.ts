@@ -1,6 +1,6 @@
 import { style, styleVariants } from '@vanilla-extract/css';
 
-import { rem } from '@/src/css/helpers';
+import { centreOnFirstLine, rem } from '@/src/css/helpers';
 
 import { getFocusSelectors } from '@/src/utils/custom';
 
@@ -18,7 +18,13 @@ export const container = style([
   }),
 ]);
 
+const radioSize = rem(24);
+
 export const radioButton = style([
+  responsiveStyle({
+    mobile: { marginTop: centreOnFirstLine(vars.textSize.medium.mobile.lineHeight, radioSize) },
+    tablet: { marginTop: centreOnFirstLine(vars.textSize.medium.tablet.lineHeight, radioSize) },
+  }),
   atoms({
     reset: 'button',
     display: 'flex',
@@ -26,8 +32,8 @@ export const radioButton = style([
   }),
   {
     overflow: 'hidden',
-    width: rem(24),
-    height: rem(24),
+    width: radioSize,
+    height: radioSize,
     borderStyle: 'solid',
     borderWidth: vars.borderWidth.small,
     borderRadius: '100%',

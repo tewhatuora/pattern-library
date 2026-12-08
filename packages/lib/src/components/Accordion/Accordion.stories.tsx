@@ -173,8 +173,6 @@ export const Default = (args: AccordionRootProps) => {
   );
 };
 Default.args = {
-  type: undefined,
-  defaultValue: undefined,
   variant: 'light',
   headingLevel: 3,
 };
