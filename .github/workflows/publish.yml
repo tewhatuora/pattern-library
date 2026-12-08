@@ -26,7 +26,7 @@ jobs:
       id-token: write
     env:
       # Publish with npm provenance, so consumers can verify the package was built from this repository
-      YARN_NPM_CONFIG_PROVENANCE: true
+      YARN_NPM_PUBLISH_PROVENANCE: true
     steps:
       - name: checkout
         uses: actions/checkout@v4
