@@ -1,6 +1,6 @@
 import { withThemeFromJSXProvider } from '@storybook/addon-themes';
 
-import { neutral, webSelfService } from '@healthnz/pattern-library-themes';
+import { neutral, webSelfService, workforce } from '@healthnz/pattern-library-themes';
 
 import { ThemeProvider } from '../packages/lib/src';
 
@@ -14,6 +14,7 @@ const decorators = [
     themes: {
       ['Neutral']: neutral,
       ['Web Self-Service']: webSelfService,
+      ['Workforce']: workforce,
     },
     defaultTheme: 'Web Self-Service',
     Provider: ThemeProvider,
