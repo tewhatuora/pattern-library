@@ -1,8 +1,6 @@
 import { createVar, style, styleVariants } from '@vanilla-extract/css';
 import { calc } from '@vanilla-extract/css-utils';
 
-import { rem } from '@/src/css/helpers';
-
 import { getFocusSelectors } from '@/src/utils/custom';
 
 import { vars } from '../../themes/vars.css';
@@ -30,7 +28,7 @@ export const button = style({
   position: 'relative',
   backgroundColor: 'transparent',
   border: 'none',
-  padding: rem(16),
+  padding: vars.space.small.mobile,
   cursor: 'pointer',
   whiteSpace: 'nowrap',
   color: vars.color.semantic.controls.content.dark,
@@ -72,7 +70,7 @@ export const button = style({
   },
 });
 
-const iconContainerBase = style({ display: 'flex', alignItems: 'center', gap: rem(8) });
+const iconContainerBase = style({ display: 'flex', alignItems: 'center', gap: vars.space.xsmall.mobile });
 export const iconContainer = styleVariants({
   left: [iconContainerBase, { flexDirection: 'row' }],
   right: [iconContainerBase, { flexDirection: 'row-reverse' }],
