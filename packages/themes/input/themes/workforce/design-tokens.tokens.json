@@ -145,10 +145,10 @@
       "type": "custom-radius",
       "value": {
         "smoothing": 0,
-        "topLeft": 16,
-        "topRight": 16,
-        "bottomLeft": 16,
-        "bottomRight": 16
+        "topLeft": 8,
+        "topRight": 8,
+        "bottomLeft": 8,
+        "bottomRight": 8
       }
     },
     "button": {
@@ -636,7 +636,7 @@
           "dark": {
             "description": "Focus state for interactive elements",
             "type": "color",
-            "value": "#c4c4c4ff",
+            "value": "#e4e4e4ff",
             "blendMode": "normal"
           },
           "light": {
@@ -657,7 +657,7 @@
         "border": {
           "description": "",
           "type": "color",
-          "value": "#c4c4c4ff",
+          "value": "#e4e4e4ff",
           "blendMode": "normal"
         }
       },
@@ -1091,13 +1091,13 @@
             "positive": {
               "description": "",
               "type": "color",
-              "value": "#000000ff",
+              "value": "#519965ff",
               "blendMode": "normal"
             },
             "informative": {
               "description": "",
               "type": "color",
-              "value": "#000000ff",
+              "value": "#005c99ff",
               "blendMode": "normal"
             },
             "caution": {
@@ -1109,7 +1109,7 @@
             "critical": {
               "description": "",
               "type": "color",
-              "value": "#000000ff",
+              "value": "#ab0000ff",
               "blendMode": "normal"
             }
           }
@@ -2627,10 +2627,10 @@
         "type": "custom-shadow",
         "value": {
           "shadowType": "dropShadow",
-          "radius": 8,
-          "color": "#0000001f",
+          "radius": 3,
+          "color": "#0000001a",
           "offsetX": 0,
-          "offsetY": 2,
+          "offsetY": 1,
           "spread": 0
         }
       }
