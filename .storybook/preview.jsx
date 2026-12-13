@@ -16,7 +16,7 @@ const decorators = [
       ['Web Self-Service']: webSelfService,
       ['Workforce']: workforce,
     },
-    defaultTheme: 'Web Self-Service',
+    defaultTheme: 'Workforce',
     Provider: ThemeProvider,
   }),
 ];

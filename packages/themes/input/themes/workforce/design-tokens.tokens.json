@@ -8,7 +8,7 @@
       },
       "desktop": {
         "description": null,
-        "value": 48,
+        "value": 40,
         "type": "dimension"
       }
     },
@@ -20,7 +20,7 @@
       },
       "desktop": {
         "description": null,
-        "value": 40,
+        "value": 32,
         "type": "dimension"
       }
     },
@@ -32,7 +32,7 @@
       },
       "desktop": {
         "description": null,
-        "value": 32,
+        "value": 24,
         "type": "dimension"
       }
     },
@@ -44,14 +44,14 @@
       },
       "desktop": {
         "description": null,
-        "value": 24,
+        "value": 16,
         "type": "dimension"
       }
     },
     "2xl": {
       "desktop": {
         "description": null,
-        "value": 56,
+        "value": 48,
         "type": "dimension"
       },
       "mobile": {
@@ -63,7 +63,7 @@
     "xs": {
       "desktop": {
         "description": null,
-        "value": 16,
+        "value": 8,
         "type": "dimension"
       },
       "mobile": {
@@ -145,10 +145,10 @@
       "type": "custom-radius",
       "value": {
         "smoothing": 0,
-        "topLeft": 10,
-        "topRight": 10,
-        "bottomLeft": 10,
-        "bottomRight": 10
+        "topLeft": 16,
+        "topRight": 16,
+        "bottomLeft": 16,
+        "bottomRight": 16
       }
     },
     "button": {
@@ -156,10 +156,10 @@
       "type": "custom-radius",
       "value": {
         "smoothing": 0,
-        "topLeft": 27,
-        "topRight": 27,
-        "bottomLeft": 27,
-        "bottomRight": 27
+        "topLeft": 4,
+        "topRight": 4,
+        "bottomLeft": 4,
+        "bottomRight": 4
       }
     },
     "inputs": {
@@ -167,10 +167,10 @@
       "type": "custom-radius",
       "value": {
         "smoothing": 0,
-        "topLeft": 10,
-        "topRight": 10,
-        "bottomLeft": 10,
-        "bottomRight": 10
+        "topLeft": 8,
+        "topRight": 8,
+        "bottomLeft": 8,
+        "bottomRight": 8
       }
     },
     "tags": {
@@ -598,7 +598,7 @@
           "base": {
             "description": "",
             "type": "color",
-            "value": "#ffffffff",
+            "value": "#f0f3f8ff",
             "blendMode": "normal"
           },
           "header-light": {
@@ -636,7 +636,7 @@
           "dark": {
             "description": "Focus state for interactive elements",
             "type": "color",
-            "value": "#2a3b5dff",
+            "value": "#c4c4c4ff",
             "blendMode": "normal"
           },
           "light": {
@@ -657,7 +657,7 @@
         "border": {
           "description": "",
           "type": "color",
-          "value": "#c4c9d2ff",
+          "value": "#c4c4c4ff",
           "blendMode": "normal"
         }
       },
@@ -678,7 +678,7 @@
           "error": {
             "description": "",
             "type": "color",
-            "value": "#d02323ff",
+            "value": "#ab0000ff",
             "blendMode": "normal"
           },
           "disabled": {
@@ -698,7 +698,7 @@
           "active": {
             "description": "",
             "type": "color",
-            "value": "#192849ff",
+            "value": "#006e74ff",
             "blendMode": "normal"
           },
           "visited": {
@@ -710,7 +710,7 @@
           "hover": {
             "description": "",
             "type": "color",
-            "value": "#2a3b5dff",
+            "value": "#004d51ff",
             "blendMode": "normal"
           }
         }
@@ -721,31 +721,31 @@
             "normal": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "hover": {
               "description": "",
               "type": "color",
-              "value": "#7ee3ebff",
+              "value": "#00757bff",
               "blendMode": "normal"
             },
             "focused": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "pressed": {
               "description": "",
               "type": "color",
-              "value": "#192849ff",
+              "value": "#00363aff",
               "blendMode": "normal"
             },
             "disabled": {
               "description": "",
               "type": "color",
-              "value": "#e6f2faff",
+              "value": "#e6f0f0ff",
               "blendMode": "normal"
             }
           },
@@ -759,13 +759,13 @@
             "disabled": {
               "description": "",
               "type": "color",
-              "value": "#505e79ff",
+              "value": "#506b6dff",
               "blendMode": "normal"
             },
             "hover": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#ffffffff",
               "blendMode": "normal"
             }
           },
@@ -815,31 +815,31 @@
             "normal": {
               "description": "",
               "type": "color",
-              "value": "#7ee3ebff",
+              "value": "#ffffffff",
               "blendMode": "normal"
             },
             "hover": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#e6f0f0ff",
               "blendMode": "normal"
             },
             "focused": {
               "description": "",
               "type": "color",
-              "value": "#7ee3ebff",
+              "value": "#ffffffff",
               "blendMode": "normal"
             },
             "pressed": {
               "description": "",
               "type": "color",
-              "value": "#bdfaffff",
+              "value": "#cce0e1ff",
               "blendMode": "normal"
             },
             "disabled": {
               "description": "",
               "type": "color",
-              "value": "#e7e9edff",
+              "value": "#ffffffff",
               "blendMode": "normal"
             }
           },
@@ -847,19 +847,19 @@
             "normal": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "disabled": {
               "description": "",
               "type": "color",
-              "value": "#505e79ff",
+              "value": "#506b6dff",
               "blendMode": "normal"
             },
             "hover": {
               "description": "",
               "type": "color",
-              "value": "#7ee3ebff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             }
           },
@@ -875,31 +875,31 @@
             "normal": {
               "description": "",
               "type": "color",
-              "value": "#ffffff00",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "hover": {
               "description": "",
               "type": "color",
-              "value": "#ffffff00",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "focused": {
               "description": "",
               "type": "color",
-              "value": "#ffffff00",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "pressed": {
               "description": "",
               "type": "color",
-              "value": "#ffffff00",
+              "value": "#00363aff",
               "blendMode": "normal"
             },
             "disabled": {
               "description": "",
               "type": "color",
-              "value": "#ffffff00",
+              "value": "#c4c4c4ff",
               "blendMode": "normal"
             }
           }
@@ -941,31 +941,31 @@
             "normal": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "hover": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "pressed": {
               "description": "",
               "type": "color",
-              "value": "#00091aff",
+              "value": "#00363aff",
               "blendMode": "normal"
             },
             "focused": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "disabled": {
               "description": "",
               "type": "color",
-              "value": "#e6f2f4ff",
+              "value": "#c4c4c4ff",
               "blendMode": "normal"
             }
           },
@@ -973,13 +973,13 @@
             "normal": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "disabled": {
               "description": "",
               "type": "color",
-              "value": "#505e79ff",
+              "value": "#506b6dff",
               "blendMode": "normal"
             }
           },
@@ -997,19 +997,19 @@
             "normal": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "hover": {
               "description": "",
               "type": "color",
-              "value": "#7ee3ebff",
+              "value": "#00757bff",
               "blendMode": "normal"
             },
             "focused": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             }
           },
@@ -1039,25 +1039,25 @@
             "positive": {
               "description": "",
               "type": "color",
-              "value": "#f8fdf9ff",
+              "value": "#edf9f0ff",
               "blendMode": "normal"
             },
             "informative": {
               "description": "",
               "type": "color",
-              "value": "#7ee3ebff",
+              "value": "#eef4faff",
               "blendMode": "normal"
             },
             "caution": {
               "description": "",
               "type": "color",
-              "value": "#ffdd8cff",
+              "value": "#fff9e3ff",
               "blendMode": "normal"
             },
             "critical": {
               "description": "",
               "type": "color",
-              "value": "#f2aa67ff",
+              "value": "#fff3f3ff",
               "blendMode": "normal"
             }
           },
@@ -1125,7 +1125,7 @@
             "informative": {
               "description": "",
               "type": "color",
-              "value": "#bdfaffff",
+              "value": "#eef4faff",
               "blendMode": "normal"
             },
             "caution": {
@@ -1181,7 +1181,7 @@
             "selected": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "unselected": {
@@ -1193,7 +1193,7 @@
             "unselected-hover": {
               "description": "",
               "type": "color",
-              "value": "#7ee3ebff",
+              "value": "#e6f0f0ff",
               "blendMode": "normal"
             },
             "disabled": {
@@ -1205,7 +1205,7 @@
             "selected-hover": {
               "description": "",
               "type": "color",
-              "value": "#7ee3ebff",
+              "value": "#00757bff",
               "blendMode": "normal"
             }
           },
@@ -1213,13 +1213,13 @@
             "normal": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#595959ff",
               "blendMode": "normal"
             },
             "hover": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#004d51ff",
               "blendMode": "normal"
             },
             "disabled": {
@@ -1231,7 +1231,7 @@
             "error": {
               "description": "",
               "type": "color",
-              "value": "#d02323ff",
+              "value": "#ab0000ff",
               "blendMode": "normal"
             }
           },
@@ -1255,7 +1255,7 @@
             "hover": {
               "description": "",
               "type": "color",
-              "value": "#bdfaffff",
+              "value": "#e6f0f0ff",
               "blendMode": "normal"
             }
           },
@@ -1263,13 +1263,13 @@
             "error": {
               "description": "",
               "type": "color",
-              "value": "#d02323ff",
+              "value": "#ab0000ff",
               "blendMode": "normal"
             },
             "normal": {
               "description": "",
               "type": "color",
-              "value": "#2a3b5dff",
+              "value": "#595959ff",
               "blendMode": "normal"
             },
             "disabled": {
@@ -1306,7 +1306,7 @@
           "active": {
             "description": "",
             "type": "color",
-            "value": "#2a3b5dff",
+            "value": "#004d51ff",
             "blendMode": "normal"
           },
           "inactive": {
@@ -1340,7 +1340,7 @@
           "inactive": {
             "description": "",
             "type": "color",
-            "value": "#e6f2faff",
+            "value": "#e6f0f0ff",
             "blendMode": "normal"
           },
           "hover": {
@@ -1363,7 +1363,7 @@
         "dark": {
           "description": "",
           "type": "color",
-          "value": "#2a3b5dff",
+          "value": "#004d51ff",
           "blendMode": "normal"
         },
         "light": {
@@ -1428,7 +1428,7 @@
           "dark": {
             "description": "",
             "type": "color",
-            "value": "#2a3b5dff",
+            "value": "#004d51ff",
             "blendMode": "normal"
           },
           "light": {
@@ -1584,11 +1584,11 @@
               "stops": [
                 {
                   "position": 0.44,
-                  "color": "#143345ff"
+                  "color": "#004347ff"
                 },
                 {
                   "position": 1,
-                  "color": "#41236aff"
+                  "color": "#00757bff"
                 }
               ]
             }
@@ -1888,14 +1888,14 @@
         "black": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 40,
+            "fontSize": 36,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 900,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 46,
+            "lineHeight": 44,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -1904,14 +1904,14 @@
         "bold": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 40,
+            "fontSize": 36,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 700,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 46,
+            "lineHeight": 44,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -1920,14 +1920,14 @@
         "regular": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 40,
+            "fontSize": 36,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 46,
+            "lineHeight": 44,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -1938,14 +1938,14 @@
         "black": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 32,
+            "fontSize": 24,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 900,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 38,
+            "lineHeight": 32,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -1954,14 +1954,14 @@
         "bold": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 32,
+            "fontSize": 24,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 700,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 38,
+            "lineHeight": 32,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -1970,14 +1970,14 @@
         "regular": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 32,
+            "fontSize": 24,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 38,
+            "lineHeight": 32,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -1988,14 +1988,14 @@
         "bold": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 28,
+            "fontSize": 20,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 700,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 32,
+            "lineHeight": 28,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2004,14 +2004,14 @@
         "regular": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 28,
+            "fontSize": 20,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 32,
+            "lineHeight": 28,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2022,14 +2022,14 @@
         "bold": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 20,
+            "fontSize": 18,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 700,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 26,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 40,
             "textCase": "none"
@@ -2038,14 +2038,14 @@
         "regular": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 20,
+            "fontSize": 18,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 26,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 40,
             "textCase": "none"
@@ -2056,14 +2056,14 @@
         "bold": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 18,
+            "fontSize": 16,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 700,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 28.8,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 16,
             "textCase": "none"
@@ -2072,14 +2072,14 @@
         "medium": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 18,
+            "fontSize": 16,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 500,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 28.8,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 16,
             "textCase": "none"
@@ -2088,14 +2088,14 @@
         "regular": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 18,
+            "fontSize": 16,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 28.8,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 16,
             "textCase": "none"
@@ -2104,14 +2104,14 @@
         "link-normal": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 18,
+            "fontSize": 16,
             "textDecoration": "underline",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 28.8,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2120,14 +2120,14 @@
         "link-hover&focus": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 18,
+            "fontSize": 16,
             "textDecoration": "underline",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 28.8,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2136,14 +2136,14 @@
         "button": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 18,
+            "fontSize": 16,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 700,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 23.4,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2152,14 +2152,14 @@
         "bullet": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 18,
+            "fontSize": 16,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 28.8,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 16,
             "textCase": "none"
@@ -2168,14 +2168,14 @@
         "number": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 18,
+            "fontSize": 16,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 28.8,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2186,14 +2186,14 @@
         "bold": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 16,
+            "fontSize": 14,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 700,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 25.6,
+            "lineHeight": 20,
             "paragraphIndent": 0,
             "paragraphSpacing": 8,
             "textCase": "none"
@@ -2202,14 +2202,14 @@
         "regular": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 16,
+            "fontSize": 14,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 25.6,
+            "lineHeight": 20,
             "paragraphIndent": 0,
             "paragraphSpacing": 8,
             "textCase": "none"
@@ -2220,14 +2220,14 @@
         "bold": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 14,
+            "fontSize": 12,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 700,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 22.4,
+            "lineHeight": 16,
             "paragraphIndent": 0,
             "paragraphSpacing": 8,
             "textCase": "none"
@@ -2236,14 +2236,14 @@
         "regular": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 14,
+            "fontSize": 12,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 22.4,
+            "lineHeight": 16,
             "paragraphIndent": 0,
             "paragraphSpacing": 8,
             "textCase": "none"
@@ -2263,7 +2263,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 36.8,
+            "lineHeight": 40,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2279,7 +2279,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 36.8,
+            "lineHeight": 40,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2295,7 +2295,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 36.8,
+            "lineHeight": 40,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2313,7 +2313,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 28.8,
+            "lineHeight": 32,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2329,7 +2329,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 28.8,
+            "lineHeight": 32,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2345,7 +2345,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 28.8,
+            "lineHeight": 32,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2363,7 +2363,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 24,
+            "lineHeight": 28,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2379,7 +2379,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 24,
+            "lineHeight": 28,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2397,7 +2397,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 23.4,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 16,
             "textCase": "none"
@@ -2413,7 +2413,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 23.4,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 16,
             "textCase": "none"
@@ -2431,7 +2431,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 25.6,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 10,
             "textCase": "none"
@@ -2447,7 +2447,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 25.6,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 10,
             "textCase": "none"
@@ -2463,7 +2463,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 25.6,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 10,
             "textCase": "none"
@@ -2472,14 +2472,14 @@
         "link-normal": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 14,
+            "fontSize": 16,
             "textDecoration": "none",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 22.4,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2488,14 +2488,14 @@
         "link-hover&focus": {
           "type": "custom-fontStyle",
           "value": {
-            "fontSize": 14,
+            "fontSize": 16,
             "textDecoration": "underline",
             "fontFamily": "Public Sans",
             "fontWeight": 400,
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 22.4,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2511,7 +2511,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 20.8,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2527,7 +2527,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 25.6,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 16,
             "textCase": "none"
@@ -2543,7 +2543,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 25.6,
+            "lineHeight": 24,
             "paragraphIndent": 0,
             "paragraphSpacing": 0,
             "textCase": "none"
@@ -2561,7 +2561,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 22.4,
+            "lineHeight": 20,
             "paragraphIndent": 0,
             "paragraphSpacing": 8,
             "textCase": "none"
@@ -2577,7 +2577,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 22.4,
+            "lineHeight": 20,
             "paragraphIndent": 0,
             "paragraphSpacing": 8,
             "textCase": "none"
@@ -2595,7 +2595,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 19.2,
+            "lineHeight": 16,
             "paragraphIndent": 0,
             "paragraphSpacing": 8,
             "textCase": "none"
@@ -2611,7 +2611,7 @@
             "fontStyle": "normal",
             "fontStretch": "normal",
             "letterSpacing": 0,
-            "lineHeight": 19.2,
+            "lineHeight": 16,
             "paragraphIndent": 0,
             "paragraphSpacing": 8,
             "textCase": "none"
@@ -2627,10 +2627,10 @@
         "type": "custom-shadow",
         "value": {
           "shadowType": "dropShadow",
-          "radius": 30,
-          "color": "#4040401a",
+          "radius": 8,
+          "color": "#0000001f",
           "offsetX": 0,
-          "offsetY": 4,
+          "offsetY": 2,
           "spread": 0
         }
       }
@@ -2642,7 +2642,7 @@
         "black": {
           "fontSize": {
             "type": "dimension",
-            "value": 40
+            "value": 36
           },
           "textDecoration": {
             "type": "string",
@@ -2670,7 +2670,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 46
+            "value": 44
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -2688,7 +2688,7 @@
         "bold": {
           "fontSize": {
             "type": "dimension",
-            "value": 40
+            "value": 36
           },
           "textDecoration": {
             "type": "string",
@@ -2716,7 +2716,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 46
+            "value": 44
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -2734,7 +2734,7 @@
         "regular": {
           "fontSize": {
             "type": "dimension",
-            "value": 40
+            "value": 36
           },
           "textDecoration": {
             "type": "string",
@@ -2762,7 +2762,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 46
+            "value": 44
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -2782,7 +2782,7 @@
         "black": {
           "fontSize": {
             "type": "dimension",
-            "value": 32
+            "value": 24
           },
           "textDecoration": {
             "type": "string",
@@ -2810,7 +2810,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 38
+            "value": 32
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -2828,7 +2828,7 @@
         "bold": {
           "fontSize": {
             "type": "dimension",
-            "value": 32
+            "value": 24
           },
           "textDecoration": {
             "type": "string",
@@ -2856,7 +2856,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 38
+            "value": 32
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -2874,7 +2874,7 @@
         "regular": {
           "fontSize": {
             "type": "dimension",
-            "value": 32
+            "value": 24
           },
           "textDecoration": {
             "type": "string",
@@ -2902,7 +2902,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 38
+            "value": 32
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -2922,7 +2922,7 @@
         "bold": {
           "fontSize": {
             "type": "dimension",
-            "value": 28
+            "value": 20
           },
           "textDecoration": {
             "type": "string",
@@ -2950,7 +2950,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 32
+            "value": 28
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -2968,7 +2968,7 @@
         "regular": {
           "fontSize": {
             "type": "dimension",
-            "value": 28
+            "value": 20
           },
           "textDecoration": {
             "type": "string",
@@ -2996,7 +2996,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 32
+            "value": 28
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3016,7 +3016,7 @@
         "bold": {
           "fontSize": {
             "type": "dimension",
-            "value": 20
+            "value": 18
           },
           "textDecoration": {
             "type": "string",
@@ -3044,7 +3044,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 26
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3062,7 +3062,7 @@
         "regular": {
           "fontSize": {
             "type": "dimension",
-            "value": 20
+            "value": 18
           },
           "textDecoration": {
             "type": "string",
@@ -3090,7 +3090,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 26
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3110,7 +3110,7 @@
         "bold": {
           "fontSize": {
             "type": "dimension",
-            "value": 18
+            "value": 16
           },
           "textDecoration": {
             "type": "string",
@@ -3138,7 +3138,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 28.8
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3156,7 +3156,7 @@
         "medium": {
           "fontSize": {
             "type": "dimension",
-            "value": 18
+            "value": 16
           },
           "textDecoration": {
             "type": "string",
@@ -3184,7 +3184,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 28.8
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3202,7 +3202,7 @@
         "regular": {
           "fontSize": {
             "type": "dimension",
-            "value": 18
+            "value": 16
           },
           "textDecoration": {
             "type": "string",
@@ -3230,7 +3230,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 28.8
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3248,7 +3248,7 @@
         "link-normal": {
           "fontSize": {
             "type": "dimension",
-            "value": 18
+            "value": 16
           },
           "textDecoration": {
             "type": "string",
@@ -3276,7 +3276,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 28.8
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3294,7 +3294,7 @@
         "link-hover&focus": {
           "fontSize": {
             "type": "dimension",
-            "value": 18
+            "value": 16
           },
           "textDecoration": {
             "type": "string",
@@ -3322,7 +3322,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 28.8
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3340,7 +3340,7 @@
         "button": {
           "fontSize": {
             "type": "dimension",
-            "value": 18
+            "value": 16
           },
           "textDecoration": {
             "type": "string",
@@ -3368,7 +3368,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 23.4
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3386,7 +3386,7 @@
         "bullet": {
           "fontSize": {
             "type": "dimension",
-            "value": 18
+            "value": 16
           },
           "textDecoration": {
             "type": "string",
@@ -3414,7 +3414,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 28.8
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3432,7 +3432,7 @@
         "number": {
           "fontSize": {
             "type": "dimension",
-            "value": 18
+            "value": 16
           },
           "textDecoration": {
             "type": "string",
@@ -3460,7 +3460,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 28.8
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3480,7 +3480,7 @@
         "bold": {
           "fontSize": {
             "type": "dimension",
-            "value": 16
+            "value": 14
           },
           "textDecoration": {
             "type": "string",
@@ -3508,7 +3508,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 25.6
+            "value": 20
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3526,7 +3526,7 @@
         "regular": {
           "fontSize": {
             "type": "dimension",
-            "value": 16
+            "value": 14
           },
           "textDecoration": {
             "type": "string",
@@ -3554,7 +3554,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 25.6
+            "value": 20
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3574,7 +3574,7 @@
         "bold": {
           "fontSize": {
             "type": "dimension",
-            "value": 14
+            "value": 12
           },
           "textDecoration": {
             "type": "string",
@@ -3602,7 +3602,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 22.4
+            "value": 16
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3620,7 +3620,7 @@
         "regular": {
           "fontSize": {
             "type": "dimension",
-            "value": 14
+            "value": 12
           },
           "textDecoration": {
             "type": "string",
@@ -3648,7 +3648,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 22.4
+            "value": 16
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3698,7 +3698,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 36.8
+            "value": 40
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3744,7 +3744,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 36.8
+            "value": 40
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3790,7 +3790,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 36.8
+            "value": 40
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3838,7 +3838,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 28.8
+            "value": 32
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3884,7 +3884,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 28.8
+            "value": 32
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3930,7 +3930,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 28.8
+            "value": 32
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -3978,7 +3978,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 24
+            "value": 28
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4024,7 +4024,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 24
+            "value": 28
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4072,7 +4072,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 23.4
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4118,7 +4118,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 23.4
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4166,7 +4166,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 25.6
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4212,7 +4212,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 25.6
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4258,7 +4258,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 25.6
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4276,7 +4276,7 @@
         "link-normal": {
           "fontSize": {
             "type": "dimension",
-            "value": 14
+            "value": 16
           },
           "textDecoration": {
             "type": "string",
@@ -4304,7 +4304,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 22.4
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4322,7 +4322,7 @@
         "link-hover&focus": {
           "fontSize": {
             "type": "dimension",
-            "value": 14
+            "value": 16
           },
           "textDecoration": {
             "type": "string",
@@ -4350,7 +4350,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 22.4
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4396,7 +4396,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 20.8
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4442,7 +4442,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 25.6
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4488,7 +4488,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 25.6
+            "value": 24
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4536,7 +4536,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 22.4
+            "value": 20
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4582,7 +4582,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 22.4
+            "value": 20
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4630,7 +4630,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 19.2
+            "value": 16
           },
           "paragraphIndent": {
             "type": "dimension",
@@ -4676,7 +4676,7 @@
           },
           "lineHeight": {
             "type": "dimension",
-            "value": 19.2
+            "value": 16
           },
           "paragraphIndent": {
             "type": "dimension",
