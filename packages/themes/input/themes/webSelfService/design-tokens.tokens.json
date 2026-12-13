@@ -661,6 +661,50 @@
           "blendMode": "normal"
         }
       },
+      "badge": {
+        "background": {
+          "positive": {
+            "description": "",
+            "type": "color",
+            "value": "#f8fdf9ff",
+            "blendMode": "normal"
+          },
+          "info": {
+            "description": "",
+            "type": "color",
+            "value": "#7ee3ebff",
+            "blendMode": "normal"
+          },
+          "neutral": {
+            "description": "",
+            "type": "color",
+            "value": "#ffffffff",
+            "blendMode": "normal"
+          },
+          "caution": {
+            "description": "",
+            "type": "color",
+            "value": "#ffdd8cff",
+            "blendMode": "normal"
+          },
+          "critical": {
+            "description": "",
+            "type": "color",
+            "value": "#f2aa67ff",
+            "blendMode": "normal"
+          }
+        }
+      },
+      "table": {
+        "header": {
+          "background": {
+            "description": "",
+            "type": "color",
+            "value": "#f3f9f9ff",
+            "blendMode": "normal"
+          }
+        }
+      },
       "text": {
         "copy": {
           "dark": {

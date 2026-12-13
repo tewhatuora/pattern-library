@@ -9,26 +9,29 @@ import { atoms } from '../../css/atoms/atoms';
 
 import { vars } from '../../themes/vars.css';
 
+// Badges have their own background tokens, so status colours can differ from alert backgrounds
+const badge = vars.color.semantic.badge.background;
+
 const variant = {
   positive: {
     color: vars.color.semantic.notifications.alert.content.positive,
-    backgroundColor: vars.color.semantic.notifications.alert.background.positive,
+    backgroundColor: badge.positive,
   },
   info: {
     color: vars.color.semantic.notifications.alert.content.informative,
-    backgroundColor: vars.color.semantic.notifications.alert.background.informative,
+    backgroundColor: badge.info,
   },
   neutral: {
     color: vars.color.semantic.text.copy.dark,
-    backgroundColor: vars.color.semantic.card.background,
+    backgroundColor: badge.neutral,
   },
   caution: {
     color: vars.color.semantic.notifications.alert.content.caution,
-    backgroundColor: vars.color.semantic.notifications.alert.background.caution,
+    backgroundColor: badge.caution,
   },
   critical: {
     color: vars.color.semantic.notifications.alert.content.critical,
-    backgroundColor: vars.color.semantic.notifications.alert.background.critical,
+    backgroundColor: badge.critical,
   },
 };
 

@@ -248,6 +248,8 @@ export interface Tokens extends NullableTokens {
         divider: { dark: string; light: string };
       };
       card: { background: string; border: string };
+      badge: { background: Record<'positive' | 'info' | 'neutral' | 'caution' | 'critical', string> };
+      table: { header: { background: string } };
       text: {
         copy: { dark: string; light: string; error: string; disabled: string; placeholder: string };
         links: { active: string; visited: string; hover: string };
