@@ -15,7 +15,7 @@ export const AlertStyles = styles;
 export type AlertProps = {
   /** Sets colours and the default icon: `positive` (tick), `informative` (info), `cautionary` (alert), `critical` (warning). */
   variant: styles.Variant;
-  /** Bold title line above the message, e.g. "Safety check complete". */
+  /** Bold title line above the message, e.g. "Request complete". */
   title?: ReactNode;
   /** Message text. Rendered in small text, so keep it short. */
   children?: ReactNode;

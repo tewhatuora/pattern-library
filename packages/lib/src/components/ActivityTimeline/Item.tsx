@@ -5,9 +5,9 @@ import { Box } from '../Box/Box';
 import * as styles from './ActivityTimeline.css';
 
 export type ActivityTimelineItemProps = {
-  /** What happened, e.g. "Clearance confirmed". Shown in bold. */
+  /** What happened, e.g. "Decision recorded". Shown in bold. */
   title: ReactNode;
-  /** Who did it, e.g. "By central.team@tewhatuora.govt.nz (Central Safety Check Team)". Shown in grey italics. */
+  /** Who did it, e.g. "By review.team@example.com (Review Team)". Shown in grey italics. */
   byline?: ReactNode;
   /** The record's status after the event, e.g. "Approved". */
   status?: ReactNode;
@@ -24,11 +24,11 @@ export type ActivityTimelineItemProps = {
  *
  * @example
  * <ActivityTimeline.Item
- *   byline="By Central Safety Check Team"
+ *   byline="By Review Team"
  *   date="23 Oct 2026, 11:53 am"
  *   dateTime="2026-10-23T11:53"
  *   status="Approved"
- *   title="Clearance confirmed"
+ *   title="Decision recorded"
  * />
  */
 export const Item = ({ title, byline, status, date, dateTime, className }: ActivityTimelineItemProps) => (

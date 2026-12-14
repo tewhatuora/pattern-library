@@ -60,7 +60,7 @@ export const Bands: Story = {
       <PageSection paddingY="large" tone="raised">
         <Container contentWidth="wide">
           <Stack space="small">
-            <Heading level={1}>Kia ora, Rosie</Heading>
+            <Heading level={1}>Kia ora, Test User</Heading>
             <Text as="p">tone=&quot;raised&quot;: a white band, for a greeting or a step tracker.</Text>
           </Stack>
         </Container>

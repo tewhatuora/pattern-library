@@ -149,7 +149,7 @@ export const Overview = () => (
       <Variant label='Contents list: noIcon, noVisited, hideUnderline, size="small"'>
         <nav aria-label="On this page">
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: vars.space.xsmall.mobile }}>
-            {['Case summary', 'Key dates', 'Worker details', 'Role and placement'].map((label) => (
+            {['Case summary', 'Key dates', 'Person details', 'Role and placement'].map((label) => (
               <li key={label}>
                 <AnchorLink hideUnderline noIcon noVisited size="small" to="#">
                   {label}

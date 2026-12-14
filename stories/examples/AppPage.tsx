@@ -11,7 +11,7 @@ import {
   PageSection,
   Stack,
   Text,
-} from '../../../packages/lib/src/components';
+} from '../../packages/lib/src/components';
 
 type Page = 'Dashboard' | 'Cases';
 
@@ -25,11 +25,11 @@ const utilityLinks = [
   { label: 'Contact support', href: '#contact-support' },
 ];
 
-const account = { name: 'Rosie', role: 'Hiring Manager Admin' };
+const account = { name: 'Test User', role: 'Administrator' };
 
-const MENU_ID = 'workforce-menu';
+const MENU_ID = 'app-menu';
 
-export type WorkforcePageProps = {
+export type AppPageProps = {
   /** Page highlighted in the main navigation. */
   current?: Page;
   /**
@@ -39,17 +39,17 @@ export type WorkforcePageProps = {
   contentWidth?: 'wide' | 'narrow';
   /** Content of an optional white band under the header, e.g. a greeting with stat tiles, or a step tracker. */
   band?: ReactNode;
-  /** Breadcrumbs, shown at the top of the grey page area. */
+  /** Breadcrumbs, shown at the top of the page area. */
   breadcrumbs?: ReactNode;
   children: ReactNode;
 };
 
 /**
- * Base page for workforce apps (PT-1): header with utility links, app name, navigation and account; an optional
- * white band; the grey page with breadcrumbs and content up to 1440px (or 1024px for forms); and the compact footer.
+ * Base page for staff apps (PT-1): header with utility links, app name, navigation and account; an optional white
+ * band; the page background with breadcrumbs and content up to 1440px (or 1024px for forms); and the compact footer.
  * Below 1024px the navigation and account move into the menu panel.
  */
-export const WorkforcePage = ({ current, contentWidth = 'wide', band, breadcrumbs, children }: WorkforcePageProps) => {
+export const AppPage = ({ current, contentWidth = 'wide', band, breadcrumbs, children }: AppPageProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -65,7 +65,7 @@ export const WorkforcePage = ({ current, contentWidth = 'wide', band, breadcrumb
         <Header.Main contentWidth="wide">
           <Header.Left hasLeftMargin={false} space="medium">
             <Header.TeWhatuOraLogo href="#home" />
-            <Header.AppName>Children’s Worker Safety Check</Header.AppName>
+            <Header.AppName>Application name</Header.AppName>
             <Header.Nav>
               {navItems.map((item) => (
                 <Header.NavItem current={item.label === current} href={item.href} key={item.label}>

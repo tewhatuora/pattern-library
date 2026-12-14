@@ -17,9 +17,9 @@ import {
   Stack,
   StepTracker,
   Text,
-} from '../../../packages/lib/src/components';
+} from '../../packages/lib/src/components';
 
-import { WorkforcePage } from './WorkforcePage';
+import { AppPage } from './AppPage';
 
 const districts = [
   { value: 'auckland', label: 'Auckland' },
@@ -28,13 +28,13 @@ const districts = [
 ];
 
 const businessUnits = [
-  { value: 'womens-health', label: 'Women’s health' },
-  { value: 'mental-health', label: 'Mental health and addictions' },
+  { value: 'unit-a', label: 'Business unit A' },
+  { value: 'unit-b', label: 'Business unit B' },
 ];
 
 // A type-ahead combobox is still to be built (NC-5). Until then the Service field is a dropdown.
 const services = [
-  { value: 'midwives', label: 'Midwives (including LMCs)' },
+  { value: 'primary-care', label: 'Primary care' },
   { value: 'community', label: 'Community health' },
   { value: 'cardiology', label: 'Cardiology' },
 ];
@@ -47,7 +47,7 @@ export const FormPage = () => {
   const [managerNotFound, setManagerNotFound] = useState(false);
 
   return (
-    <WorkforcePage
+    <AppPage
       band={
         <Row>
           <Column center columns={8} mobile={12} tablet={12}>
@@ -64,7 +64,7 @@ export const FormPage = () => {
           <AnchorLink noIcon to="#cases">
             Cases
           </AnchorLink>
-          <Text>New safety check</Text>
+          <Text>New case</Text>
         </Breadcrumbs>
       }
       contentWidth="narrow"
@@ -74,10 +74,9 @@ export const FormPage = () => {
         <Stack space="medium">
           <Card border noShadow>
             <Stack space="small">
-              <Heading level={1}>Create new safety check</Heading>
+              <Heading level={1}>Create new case</Heading>
               <Text as="p">
-                Complete the safety check risk assessment for your individual. You can save a draft and come back at any
-                time.
+                Fill in the details for the person this case is about. You can save a draft and come back at any time.
               </Text>
               <Text as="p" size="small">
                 Fields marked <span className={InputLabelStyles.requiredMarker}>*</span> are required
@@ -114,7 +113,7 @@ export const FormPage = () => {
               <Row gutter="medium">
                 <Column columns={6} mobile={12}>
                   <InputText
-                    defaultValue="Charge midwife"
+                    defaultValue="Team leader"
                     label="Manager position"
                     name="managerPosition"
                     readOnly={!managerNotFound}
@@ -122,7 +121,7 @@ export const FormPage = () => {
                 </Column>
                 <Column columns={6} mobile={12}>
                   <InputText
-                    defaultValue="aroha.ngata@tewhatuora.govt.nz"
+                    defaultValue="test.manager@example.com"
                     label="Manager email"
                     name="managerEmail"
                     readOnly={!managerNotFound}
@@ -136,7 +135,7 @@ export const FormPage = () => {
           <Card border noShadow>
             <Stack space="medium">
               <Heading as="h2" level={3}>
-                Individual’s details
+                Person’s details
               </Heading>
               <Row gutter="medium">
                 <Column columns={6} mobile={12}>
@@ -206,6 +205,6 @@ export const FormPage = () => {
           </Stack>
         </Stack>
       </Box>
-    </WorkforcePage>
+    </AppPage>
   );
 };

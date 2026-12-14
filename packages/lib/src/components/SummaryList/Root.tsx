@@ -20,7 +20,7 @@ export type SummaryListRootProps = PropsWithChildren<{
  *
  * @example
  * <SummaryList.Root>
- *   <SummaryList.Item label="Case reference">CWSC-26-0012</SummaryList.Item>
+ *   <SummaryList.Item label="Case reference">CASE-0012</SummaryList.Item>
  *   <SummaryList.Item label="Case type">New</SummaryList.Item>
  * </SummaryList.Root>
  */

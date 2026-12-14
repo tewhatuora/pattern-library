@@ -20,7 +20,7 @@ export type ActivityTimelineRootProps = {
  *
  * @example
  * <ActivityTimeline.Root>
- *   <ActivityTimeline.Item byline="By Central Safety Check Team" date="23 Oct 2026, 11:53 am" title="Clearance confirmed" />
+ *   <ActivityTimeline.Item byline="By Review Team" date="23 Oct 2026, 11:53 am" title="Decision recorded" />
  * </ActivityTimeline.Root>
  */
 export const Root = ({ label, className, children }: ActivityTimelineRootProps) => (

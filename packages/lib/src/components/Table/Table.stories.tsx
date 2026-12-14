@@ -46,9 +46,9 @@ export default {
 };
 
 const appointments = [
-  { name: 'Aroha Ngata', clinic: 'Greenlane', date: '14 Dec 2026' },
-  { name: 'Sam Smith', clinic: 'Rotorua', date: '29 Nov 2026' },
-  { name: 'Mere Williams', clinic: 'Dunedin', date: '12 Nov 2026' },
+  { name: 'Test Person A', clinic: 'Greenlane', date: '14 Dec 2026' },
+  { name: 'Test Person C', clinic: 'Rotorua', date: '29 Nov 2026' },
+  { name: 'Test Person B', clinic: 'Dunedin', date: '12 Nov 2026' },
 ];
 
 export const Default = (args: { label: string }) => (
@@ -166,7 +166,7 @@ Sorting.play = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
 
   await userEvent.click(within(name).getByRole('button'));
   await expect(name).toHaveAttribute('aria-sort', 'descending');
-  await expect(canvas.getAllByRole('rowheader')[0]).toHaveTextContent('Sam Smith');
+  await expect(canvas.getAllByRole('rowheader')[0]).toHaveTextContent('Test Person C');
 
   await userEvent.click(within(clinic).getByRole('button'));
   await expect(clinic).toHaveAttribute('aria-sort', 'ascending');
@@ -174,12 +174,12 @@ Sorting.play = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
 };
 
 type CaseRow = {
-  worker: string;
+  person: string;
   reference: string;
   status: string;
   statusVariant: 'positive' | 'info' | 'neutral' | 'caution' | 'critical';
-  compliance: string;
-  complianceVariant: 'positive' | 'info' | 'neutral' | 'caution' | 'critical';
+  outcome: string;
+  outcomeVariant: 'positive' | 'info' | 'neutral' | 'caution' | 'critical';
   due: string;
   overdue?: boolean;
   updated: string;
@@ -187,65 +187,65 @@ type CaseRow = {
 
 const cases: CaseRow[] = [
   {
-    worker: 'John Jimbo',
-    reference: 'CWSC-26-0012',
+    person: 'Test Person A',
+    reference: 'CASE-0012',
     status: 'Approved',
     statusVariant: 'positive',
-    compliance: 'Compliant',
-    complianceVariant: 'positive',
+    outcome: 'Met',
+    outcomeVariant: 'positive',
     due: '—',
     updated: '46 days ago',
   },
   {
-    worker: 'Sam Smith Smithereen',
-    reference: 'CWSC-26-0072',
+    person: 'Test Person B With A Longer Name',
+    reference: 'CASE-0072',
     status: 'Closed',
     statusVariant: 'neutral',
-    compliance: 'Not compliant',
-    complianceVariant: 'critical',
+    outcome: 'Not met',
+    outcomeVariant: 'critical',
     due: '—',
     updated: '5 days ago',
   },
   {
-    worker: 'af af',
-    reference: 'CWSC-26-0070',
+    person: 'Test Person C',
+    reference: 'CASE-0070',
     status: 'Draft',
     statusVariant: 'neutral',
-    compliance: 'Pending',
-    complianceVariant: 'info',
+    outcome: 'Pending',
+    outcomeVariant: 'info',
     due: '14 Dec 2026',
     updated: '6 days ago',
   },
   {
-    worker: 'Fred Whakaaturanga',
-    reference: 'CWSC-26-0052',
-    status: 'Submitted to police',
+    person: 'Test Person D',
+    reference: 'CASE-0052',
+    status: 'Awaiting external result',
     statusVariant: 'info',
-    compliance: 'Pending',
-    complianceVariant: 'info',
+    outcome: 'Pending',
+    outcomeVariant: 'info',
     due: '29 Nov 2026',
     overdue: true,
     updated: '14 days ago',
   },
   {
-    worker: 'a b',
-    reference: 'CWSC-26-0002',
+    person: 'Test Person E',
+    reference: 'CASE-0002',
     status: 'More information required',
     statusVariant: 'caution',
-    compliance: 'Pending',
-    complianceVariant: 'info',
+    outcome: 'Pending',
+    outcomeVariant: 'info',
     due: '27 Oct 2026',
     overdue: true,
     updated: '49 days ago',
   },
 ];
 
-type CaseColumn = 'worker' | 'status';
+type CaseColumn = 'person' | 'status';
 
 // Sorts its own rows when `sortable`, so the sort buttons can be clicked through
 const CasesTable = ({ rows, sortable }: { rows: CaseRow[]; sortable?: boolean }) => {
   const [sort, setSort] = useState<{ column: CaseColumn; direction: 'ascending' | 'descending' }>({
-    column: 'worker',
+    column: 'person',
     direction: 'ascending',
   });
   const sorted = sortable
@@ -265,14 +265,12 @@ const CasesTable = ({ rows, sortable }: { rows: CaseRow[]; sortable?: boolean })
 
   return (
     <Table.Root label="Cases">
-      <Table.Caption>
-        Safety check records you may see, ordered by renewal date and then by most recently updated.
-      </Table.Caption>
+      <Table.Caption>Cases you can see, ordered by due date and then by most recently updated.</Table.Caption>
       <Table.Head>
         <Table.Row>
-          <Table.HeaderCell {...sortProps('worker')}>Worker and case</Table.HeaderCell>
-          <Table.HeaderCell {...sortProps('status')}>Workflow status</Table.HeaderCell>
-          <Table.HeaderCell>Compliance</Table.HeaderCell>
+          <Table.HeaderCell {...sortProps('person')}>Person and case</Table.HeaderCell>
+          <Table.HeaderCell {...sortProps('status')}>Status</Table.HeaderCell>
+          <Table.HeaderCell>Outcome</Table.HeaderCell>
           <Table.HeaderCell>Due</Table.HeaderCell>
           <Table.HeaderCell>Updated</Table.HeaderCell>
           <Table.HeaderCell>
@@ -284,7 +282,7 @@ const CasesTable = ({ rows, sortable }: { rows: CaseRow[]; sortable?: boolean })
         {sorted.map((row) => (
           <Table.Row key={row.reference}>
             <Table.Cell rowHeader>
-              <TextLink to="#">{row.worker}</TextLink>
+              <TextLink to="#">{row.person}</TextLink>
               <Text color="neutral75" size="small">
                 {row.reference}
               </Text>
@@ -293,7 +291,7 @@ const CasesTable = ({ rows, sortable }: { rows: CaseRow[]; sortable?: boolean })
               <Badge variant={row.statusVariant}>{row.status}</Badge>
             </Table.Cell>
             <Table.Cell>
-              <Badge variant={row.complianceVariant}>{row.compliance}</Badge>
+              <Badge variant={row.outcomeVariant}>{row.outcome}</Badge>
             </Table.Cell>
             <Table.Cell>
               {row.due}
@@ -312,7 +310,7 @@ const CasesTable = ({ rows, sortable }: { rows: CaseRow[]; sortable?: boolean })
   );
 };
 
-/** The cases table from the workforce dashboard design: links with a reference line, badges that wrap, small row buttons */
+/** A table of cases as on a dashboard: links with a reference line, badges that wrap, small row buttons */
 export const Cases = () => (
   <Card border noShadow>
     <Heading level="2">Cases</Heading>
@@ -325,13 +323,13 @@ export const Empty = () => (
   <Table.Root label="Cases, no results">
     <Table.Head>
       <Table.Row>
-        <Table.HeaderCell>Worker and case</Table.HeaderCell>
-        <Table.HeaderCell>Workflow status</Table.HeaderCell>
+        <Table.HeaderCell>Person and case</Table.HeaderCell>
+        <Table.HeaderCell>Status</Table.HeaderCell>
         <Table.HeaderCell>Updated</Table.HeaderCell>
       </Table.Row>
     </Table.Head>
     <Table.Body>
-      <Table.Message colSpan={3}>No safety checks match your search.</Table.Message>
+      <Table.Message colSpan={3}>No cases match your search.</Table.Message>
     </Table.Body>
   </Table.Root>
 );
@@ -341,8 +339,8 @@ export const Loading = () => (
   <Table.Root label="Cases, loading">
     <Table.Head>
       <Table.Row>
-        <Table.HeaderCell>Worker and case</Table.HeaderCell>
-        <Table.HeaderCell>Workflow status</Table.HeaderCell>
+        <Table.HeaderCell>Person and case</Table.HeaderCell>
+        <Table.HeaderCell>Status</Table.HeaderCell>
         <Table.HeaderCell>Updated</Table.HeaderCell>
       </Table.Row>
     </Table.Head>

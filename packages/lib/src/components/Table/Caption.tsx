@@ -20,7 +20,7 @@ export type TableCaptionProps = PropsWithChildren<{
  * Names and describes the table for screen readers. Put it first inside `Table.Root`.
  *
  * @example
- * <Table.Caption>Safety check records, ordered by renewal date</Table.Caption>
+ * <Table.Caption>Cases, ordered by due date</Table.Caption>
  */
 export const Caption = ({ visuallyHidden = false, className, children }: TableCaptionProps) => (
   <Box as="caption" className={clsx(styles.caption, visuallyHidden && styles.captionHidden, className)}>

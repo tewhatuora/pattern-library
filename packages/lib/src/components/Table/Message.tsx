@@ -14,7 +14,7 @@ export type TableMessageProps = PropsWithChildren<{
  *
  * @example
  * <Table.Body>
- *   <Table.Message colSpan={3}>No safety checks match your search.</Table.Message>
+ *   <Table.Message colSpan={3}>No cases match your search.</Table.Message>
  * </Table.Body>
  */
 export const Message = ({ colSpan, children }: TableMessageProps) => (

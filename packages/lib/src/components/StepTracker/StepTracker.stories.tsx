@@ -45,7 +45,7 @@ export const Default = (args: StepTrackerRootProps) => (
   </StepTracker.Root>
 );
 
-const stages = ['Request submitted', 'Central team review', 'Submitted to Police', 'Result and decision', 'Outcome'];
+const stages = ['Request submitted', 'Team review', 'External check', 'Decision', 'Outcome'];
 
 export const Overview = () => (
   <VariantSections>
@@ -67,7 +67,7 @@ export const Overview = () => (
       <Variant label="Long labels wrap">
         <div style={{ maxWidth: '360px' }}>
           <StepTracker.Root label="Form progress, long labels">
-            <StepTracker.Step status="current">Manager and individual details</StepTracker.Step>
+            <StepTracker.Step status="current">Manager and person details</StepTracker.Step>
             <StepTracker.Step>Supporting documents</StepTracker.Step>
             <StepTracker.Step>Review and submit</StepTracker.Step>
           </StepTracker.Root>
@@ -89,11 +89,11 @@ export const Overview = () => (
           <StepTracker.Step description="Completed 23 Oct 2026" status="complete">
             Request submitted
           </StepTracker.Step>
-          <StepTracker.Step description="With Central Safety Check Team" status="current">
-            Central team review
+          <StepTracker.Step description="With the review team" status="current">
+            Team review
           </StepTracker.Step>
-          <StepTracker.Step>Submitted to Police</StepTracker.Step>
-          <StepTracker.Step>Result and decision</StepTracker.Step>
+          <StepTracker.Step>External check</StepTracker.Step>
+          <StepTracker.Step>Decision</StepTracker.Step>
         </StepTracker.Root>
       </Variant>
     </Variants>

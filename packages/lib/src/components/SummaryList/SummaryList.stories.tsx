@@ -38,10 +38,10 @@ const caseSummary = [
   ['Responsible', 'No one'],
   ['Due', '—'],
   ['Assigned team member', 'Unassigned'],
-  ['Case reference', 'CWSC-26-0012'],
+  ['Case reference', 'CASE-0012'],
   ['Case type', 'New'],
-  ['Workflow status', 'Approved'],
-  ['Compliance status', 'Compliant'],
+  ['Status', 'Approved'],
+  ['Outcome', 'Met'],
   ['Submission source', 'Manager self-service'],
   ['Created', '23 Oct 2026, 11:50 am'],
 ];
@@ -77,7 +77,7 @@ export const Overview = () => (
     <Variants minWidth="100%" title="One column">
       <Variant label="columns={1}, e.g. in a side column">
         <SummaryList.Root columns={1}>
-          <SummaryList.Item label="Worker name">John Jimbo</SummaryList.Item>
+          <SummaryList.Item label="Name">Test Person A</SummaryList.Item>
           <SummaryList.Item label="Other names">—</SummaryList.Item>
         </SummaryList.Root>
       </Variant>
@@ -85,9 +85,9 @@ export const Overview = () => (
     <Variants minWidth="320px" title="Long values">
       <Variant label="Long values wrap, and long words break">
         <SummaryList.Root columns={1}>
-          <SummaryList.Item label="Submitted by">central.safety.check.team@tewhatuora.govt.nz</SummaryList.Item>
+          <SummaryList.Item label="Submitted by">a.very.long.team.mailbox.name@example.com</SummaryList.Item>
           <SummaryList.Item label="Position title">
-            Registered midwife, community and lead maternity carer services
+            Registered nurse, community and primary care services
           </SummaryList.Item>
         </SummaryList.Root>
       </Variant>

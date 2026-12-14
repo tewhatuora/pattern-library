@@ -174,7 +174,7 @@ export const Workforce = () => {
         <Header.Main contentWidth="wide">
           <Header.Left hasLeftMargin={false} space="medium">
             <Header.TeWhatuOraLogo href="#" />
-            <Header.AppName>Children’s Worker Safety Check</Header.AppName>
+            <Header.AppName>Application name</Header.AppName>
             <Header.Nav>
               <Header.NavItem current href="#">
                 Dashboard
@@ -183,7 +183,7 @@ export const Workforce = () => {
             </Header.Nav>
           </Header.Left>
           <Header.Right hasRightMargin={false}>
-            <Header.Account name="Rosie" role="Hiring Manager Admin">
+            <Header.Account name="Test User" role="Administrator">
               <Header.AccountAction onPress={() => {}}>Log out</Header.AccountAction>
             </Header.Account>
           </Header.Right>

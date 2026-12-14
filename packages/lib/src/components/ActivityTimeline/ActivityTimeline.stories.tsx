@@ -31,23 +31,23 @@ export default {
 
 const events = [
   {
-    title: 'Clearance confirmed',
-    byline: 'By central.team@tewhatuora.govt.nz (Central Safety Check Team)',
+    title: 'Decision recorded',
+    byline: 'By review.team@example.com (Review Team)',
     status: 'Approved',
     date: '23 Oct 2026, 11:53 am',
     dateTime: '2026-10-23T11:53',
   },
   {
-    title: 'Police result recorded',
-    byline: 'By central.team@tewhatuora.govt.nz (Central Safety Check Team)',
-    status: 'Clear result',
+    title: 'External check result recorded',
+    byline: 'By review.team@example.com (Review Team)',
+    status: 'Result received',
     date: '23 Oct 2026, 11:53 am',
     dateTime: '2026-10-23T11:53',
   },
   {
-    title: 'Police submission recorded',
-    byline: 'By central.team@tewhatuora.govt.nz (Central Safety Check Team)',
-    status: 'Submitted to police',
+    title: 'External check requested',
+    byline: 'By review.team@example.com (Review Team)',
+    status: 'Awaiting external result',
     date: '23 Oct 2026, 11:52 am',
     dateTime: '2026-10-23T11:52',
   },

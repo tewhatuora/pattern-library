@@ -33,10 +33,10 @@ const preview = {
       // find components in the same place. Figma names that differ are noted.
       storySort: {
         order: [
-          // Templates first: whole pages are the most useful starting point (workforce review, item 13)
-          'Templates',
-          ['Workforce', ['SignIn', 'Dashboard', 'Detail', 'Form'], 'Layouts'],
           'Overview',
+          // Whole pages, straight after the overview: the most useful starting point (workforce review, item 13)
+          'Templates',
+          ['Sign in', 'Dashboard', 'Detail', 'Form', 'Content page'],
           'Themes',
           'Transactional Components',
           [

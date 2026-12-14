@@ -11,7 +11,7 @@ import {
   Stack,
   Text,
   TextLink,
-} from '../../../packages/lib/src/components';
+} from '../../packages/lib/src/components';
 
 /**
  * Sign-in page (PT-2): a centred card on the page background with the Health New Zealand logo, the app name and a
@@ -31,7 +31,7 @@ export const SignInPage = () => (
                 Sign in
               </Heading>
               <Text align="center" size="small">
-                Children’s Worker Safety Check for Contingent (Non-Payrolled) Workers
+                Application name
               </Text>
               <Button>Sign in with your Health NZ account</Button>
               <Text align="center" size="xsmall">

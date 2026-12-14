@@ -145,7 +145,7 @@ export const Workforce = () => (
   <VariantSections>
     <Variants title="Main page button">
       <Variant label='width="auto"'>
-        <Button width="auto">Create new safety check</Button>
+        <Button width="auto">Create new case</Button>
       </Variant>
     </Variants>
     <Variants title="Table row button">

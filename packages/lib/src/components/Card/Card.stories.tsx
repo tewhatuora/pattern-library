@@ -79,7 +79,7 @@ export const Overview = () => (
         <Row>
           {[
             ['Requires your action', '17', 'Yours to action'],
-            ['In progress', '9', 'With central team'],
+            ['In progress', '9', 'With the review team'],
             ['Approaching expiry', '0', 'Within 90 days'],
             ['Expired checks', '0', 'Renew now'],
           ].map(([label, value, caption], i) => (

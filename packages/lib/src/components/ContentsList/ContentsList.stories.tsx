@@ -18,9 +18,9 @@ export default {
     items: [
       { label: 'Case summary', href: '#case-summary' },
       { label: 'Key dates', href: '#key-dates' },
-      { label: 'Worker details', href: '#worker-details' },
+      { label: 'Person details', href: '#person-details' },
       { label: 'Role and placement', href: '#role-and-placement' },
-      { label: 'Safety check details', href: '#safety-check-details' },
+      { label: 'Assessment details', href: '#assessment-details' },
       { label: 'Documents', href: '#documents' },
       { label: 'Notes and communications', href: '#notes' },
     ],
