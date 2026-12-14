@@ -1,5 +1,6 @@
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
+import { expect, within } from 'storybook/test';
 
 import { InputText, InputTextProps } from './InputText';
 import icons from '../Icon/icons';
@@ -191,6 +192,9 @@ export const Overview = () => (
       <Variant label="Clearable, filled">
         <InputText clearable defaultValue="Clearable" label="Label" name="overview_clearable" />
       </Variant>
+      <Variant label="Read-only (readOnly)">
+        <InputText defaultValue="Te Manawa Taki" label="Region" name="overview_read_only" readOnly />
+      </Variant>
     </Variants>
     <Variants minWidth="260px" title="Label parts">
       <Variant label="Label only">
@@ -347,6 +351,17 @@ Disabled.parameters = {
 export const Clearable = (args: InputTextProps) => {
   const [value, setValue] = useState('Clearable');
   return <InputText {...args} clearable value={value} onChange={(e) => setValue(e.target.value)} />;
+};
+
+/** A read-only value can't be cleared, so `clearable` has no effect */
+export const ReadOnly = (args: InputTextProps) => (
+  <InputText {...args} clearable defaultValue="Te Manawa Taki" label="Region" name="region" readOnly />
+);
+ReadOnly.play = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  const canvas = within(canvasElement);
+
+  await expect(canvas.getByRole('textbox')).toHaveAttribute('readonly');
+  await expect(canvas.queryByRole('button', { name: 'Clear input field' })).not.toBeInTheDocument();
 };
 
 export const OnFocusAndBlurEvent = (args: InputTextProps) => {

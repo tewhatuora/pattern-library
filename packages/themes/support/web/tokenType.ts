@@ -369,7 +369,7 @@ export interface Tokens extends NullableTokens {
           highlight: { focus: string };
         };
         fields: {
-          background: { normal: string; hover: string };
+          background: { normal: string; hover: string; readOnly: string };
           border: { error: string; normal: string; disabled: string };
           highlight: { focus: string };
         };

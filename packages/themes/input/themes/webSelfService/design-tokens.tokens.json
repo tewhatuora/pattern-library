@@ -1307,6 +1307,12 @@
               "type": "color",
               "value": "#bdfaffff",
               "blendMode": "normal"
+            },
+            "read-only": {
+              "description": "",
+              "type": "color",
+              "value": "#f3f9f9ff",
+              "blendMode": "normal"
             }
           },
           "border": {
