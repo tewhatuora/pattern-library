@@ -33,6 +33,9 @@ const preview = {
       // find components in the same place. Figma names that differ are noted.
       storySort: {
         order: [
+          // Templates first: whole pages are the most useful starting point (workforce review, item 13)
+          'Templates',
+          ['Workforce', ['SignIn', 'Dashboard', 'Detail', 'Form'], 'Layouts'],
           'Overview',
           'Themes',
           'Transactional Components',
@@ -61,6 +64,7 @@ const preview = {
             'InputSearch', // Search
             'Tabs', // Tab
             'Table',
+            'SummaryList',
             'Tag',
             'TextLink', // Text link
             'TextLinkButton',
@@ -71,7 +75,9 @@ const preview = {
           'Content Components',
           'Patterns',
           [
+            'ActivityTimeline',
             'AnchorLink',
+            'ContentsList',
             'Dialog',
             'FeatureTile',
             'Footer',
@@ -83,12 +89,12 @@ const preview = {
             'List',
             'PersonSelector',
             'Navigation',
+            'StepTracker',
           ],
           // Not in the Figma library
           'Components',
           'Layout',
           'Typography',
-          'Templates',
         ],
       },
     },

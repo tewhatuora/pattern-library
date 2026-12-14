@@ -28,31 +28,33 @@ const ContentPage = () => {
     <div style={{ paddingTop: '6rem' }}>
       <Stack color="primary100" space="xxlarge">
         <Header.Root>
-          <Header.Left>
-            <Header.TeWhatuOraLogo href="https://www.tewhatuora.govt.nz/" />
-          </Header.Left>
+          <Header.Main>
+            <Header.Left>
+              <Header.TeWhatuOraLogo href="https://www.tewhatuora.govt.nz/" />
+            </Header.Left>
 
-          <Header.Right>
-            <Navigation.Utility
-              items={[
-                {
-                  href: '#',
-                  icon: 'language',
-                  label: 'Language',
-                },
-                {
-                  href: '#',
-                  icon: 'person',
-                  label: 'Name Surname',
-                },
-              ]}
-              variant="light"
-            />
+            <Header.Right>
+              <Navigation.Utility
+                items={[
+                  {
+                    href: '#',
+                    icon: 'language',
+                    label: 'Language',
+                  },
+                  {
+                    href: '#',
+                    icon: 'person',
+                    label: 'Name Surname',
+                  },
+                ]}
+                variant="light"
+              />
 
-            <InputSearch id="search" name="search" placeholder="Search" />
-          </Header.Right>
+              <InputSearch id="search" name="search" placeholder="Search" />
+            </Header.Right>
 
-          <Header.MenuButton open={navigationOpen} onToggle={handleToggleNavigation} />
+            <Header.MenuButton open={navigationOpen} variant="light" onToggle={handleToggleNavigation} />
+          </Header.Main>
         </Header.Root>
 
         <Stack backgroundColor="primary5" space="xlarge">
