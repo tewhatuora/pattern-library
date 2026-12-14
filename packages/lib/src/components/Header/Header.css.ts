@@ -169,3 +169,164 @@ export const headerRightMargin = style(
     },
   }),
 );
+
+/* -------------------------------------------------------------------------------------------------
+ * Workforce header parts: utility bar, app name, in-bar navigation, account details
+ * -----------------------------------------------------------------------------------------------*/
+
+// Main bar with its content kept to a Container content width: the bar stays full width, the content doesn't
+export const mainBounded = style({
+  paddingLeft: 0,
+  paddingRight: 0,
+});
+
+export const mainInner = style([
+  atoms({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'spaceBetween',
+  }),
+  {
+    columnGap: vars.space.small.mobile,
+    height: '100%',
+  },
+]);
+
+// Thin bar above the main bar. The navy is the palette's core dark blue, the same in every theme.
+export const utilityBar = style([
+  atoms({
+    backgroundColor: 'coreDarkBlue',
+  }),
+  {
+    color: vars.color.semantic.text.copy.light,
+  },
+  responsiveStyle({
+    mobile: {
+      paddingTop: calc.divide(vars.space.xsmall.mobile, 2),
+      paddingBottom: calc.divide(vars.space.xsmall.mobile, 2),
+      paddingLeft: vars.space.small.mobile,
+      paddingRight: vars.space.small.mobile,
+    },
+    tablet: {
+      paddingLeft: vars.space.small.tablet,
+      paddingRight: vars.space.small.tablet,
+    },
+  }),
+]);
+
+export const utilityBarBounded = style({
+  paddingLeft: 0,
+  paddingRight: 0,
+});
+
+export const utilityList = style([
+  atoms({
+    reset: 'ul',
+    display: 'flex',
+    justifyContent: 'flexEnd',
+    alignItems: 'center',
+  }),
+  {
+    columnGap: vars.space.small.mobile,
+    flexWrap: 'wrap',
+  },
+]);
+
+export const utilityLink = style({
+  color: 'inherit',
+  textDecoration: 'none',
+  borderRadius: calc.divide(vars.borderRadius.topLeft.button, 2),
+  selectors: {
+    '&:hover': {
+      textDecoration: vars.textDecoration.linkHoverFocus,
+    },
+    ...getFocusSelectors(vars.color.semantic.menu.highlight.focus),
+  },
+});
+
+export const appName = style({
+  borderLeftStyle: 'solid',
+  borderLeftWidth: vars.borderWidth.small,
+  borderLeftColor: 'currentColor',
+  paddingLeft: vars.space.small.mobile,
+  textTransform: 'uppercase',
+  // The design wraps the app name onto two short lines; the theme has no token for this width
+  maxWidth: rem(160),
+});
+
+export const nav = style([
+  atoms({
+    reset: 'ul',
+    display: 'flex',
+  }),
+  {
+    alignItems: 'stretch',
+    columnGap: vars.space.medium.mobile,
+    height: '100%',
+  },
+]);
+
+export const navLink = style([
+  atoms({
+    display: 'flex',
+    alignItems: 'center',
+  }),
+  {
+    height: '100%',
+    color: 'inherit',
+    textDecoration: 'none',
+    borderBottomStyle: 'solid',
+    borderBottomWidth: vars.borderWidth.medium,
+    borderBottomColor: 'transparent',
+    // Keeps the label vertically centred while the underline sits at the bottom
+    borderTopStyle: 'solid',
+    borderTopWidth: vars.borderWidth.medium,
+    borderTopColor: 'transparent',
+    selectors: {
+      '&:hover, &[aria-current="page"]': {
+        borderBottomColor: 'currentColor',
+      },
+      ...getFocusSelectors(vars.color.semantic.menu.highlight.focus),
+    },
+  },
+]);
+
+// Lets the in-bar navigation fill the bar's height, so the current-page underline sits under the label
+export const navWrapper = style({
+  alignSelf: 'stretch',
+});
+
+export const account = style({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-end',
+  textAlign: 'right',
+});
+
+// Outlined in the text colour, so it works on the light and the dark header
+export const accountAction = style([
+  atoms({
+    display: 'inlineFlex',
+    alignItems: 'center',
+  }),
+  {
+    color: 'inherit',
+    backgroundColor: 'transparent',
+    borderStyle: 'solid',
+    borderWidth: vars.borderWidth.small,
+    borderColor: 'currentColor',
+    borderRadius: vars.borderRadiusAll.tags,
+    paddingTop: calc.divide(vars.space.xsmall.mobile, 2),
+    paddingBottom: calc.divide(vars.space.xsmall.mobile, 2),
+    paddingLeft: vars.space.small.mobile,
+    paddingRight: vars.space.small.mobile,
+    cursor: 'pointer',
+    whiteSpace: 'nowrap',
+    selectors: {
+      '&:hover': {
+        textDecoration: vars.textDecoration.linkHoverFocus,
+      },
+      ...getFocusSelectors(vars.color.semantic.menu.highlight.focus),
+    },
+  },
+]);

@@ -77,6 +77,13 @@ export {
   HeaderLogo,
   HeaderTeWhatuOraLogo,
   HeaderMenuButton,
+  HeaderUtility,
+  HeaderUtilityLink,
+  HeaderAppName,
+  HeaderNav,
+  HeaderNavItem,
+  HeaderAccount,
+  HeaderAccountAction,
   useHeader,
 } from './Header/Header';
 export { Root as ListRoot } from './List/Root';

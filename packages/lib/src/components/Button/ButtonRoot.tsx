@@ -7,7 +7,8 @@ import { ButtonProps } from './Button';
 
 import * as styles from './Button.css';
 
-export type ButtonRootProps = PropsWithChildren<ButtonProps>;
+// `width` and `size` only pick Button's styles; leaving them out keeps them from reaching Box, whose `width` is an atom
+export type ButtonRootProps = PropsWithChildren<Omit<ButtonProps, 'width' | 'size'>>;
 
 // Typed explicitly so the declaration file names ButtonRootProps instead of inlining it, which would reference
 // react-aria (where @react-aria/interactions re-exports PressEvent from), a package consumers may not resolve

@@ -1,5 +1,6 @@
 import { Button, ButtonProps } from './Button';
 import icons from '../Icon/icons';
+import { Stack } from '../Stack/Stack';
 import DocsPage from '../../../utils/DocsPage';
 import { Variant, VariantSections, Variants } from '../../../../../stories/components';
 
@@ -19,6 +20,14 @@ export default {
     },
     iconPosition: {
       options: ['right', 'left'],
+      control: { type: 'radio' },
+    },
+    width: {
+      options: ['full', 'auto'],
+      control: { type: 'radio' },
+    },
+    size: {
+      options: ['medium', 'small'],
       control: { type: 'radio' },
     },
     disabled: {
@@ -109,9 +118,57 @@ export const Overview = () => (
         <Button>A long label that wraps onto a second line when space runs out</Button>
       </Variant>
     </Variants>
+    <Variants title='width="auto"'>
+      {variants.map((variant) => (
+        <Variant key={variant} label={variant}>
+          <Button variant={variant} width="auto">
+            Button
+          </Button>
+        </Variant>
+      ))}
+    </Variants>
+    <Variants title='size="small"'>
+      {variants.map((variant) => (
+        <Variant key={variant} label={variant}>
+          <Button size="small" variant={variant} width="auto">
+            Open
+          </Button>
+        </Variant>
+      ))}
+    </Variants>
   </VariantSections>
 );
 Overview.parameters = { controls: { disable: true } };
+
+/** Workforce screens: a main action sized to its label, small row actions, and a right-aligned form button group */
+export const Workforce = () => (
+  <VariantSections>
+    <Variants title="Main page button">
+      <Variant label='width="auto"'>
+        <Button width="auto">Create new safety check</Button>
+      </Variant>
+    </Variants>
+    <Variants title="Table row button">
+      <Variant label='variant="secondary" size="small" width="auto"'>
+        <Button size="small" variant="secondary" width="auto">
+          Open
+        </Button>
+      </Variant>
+    </Variants>
+    <Variants minWidth="100%" title="Form buttons">
+      <Variant label="Cancel, Save as draft, Continue">
+        <Stack alignItems="center" horizontal justifyContent="flexEnd" space="small">
+          <Button variant="link">Cancel</Button>
+          <Button variant="secondary" width="auto">
+            Save as draft
+          </Button>
+          <Button width="auto">Continue</Button>
+        </Stack>
+      </Variant>
+    </Variants>
+  </VariantSections>
+);
+Workforce.parameters = { controls: { disable: true } };
 
 export const Primary = (args: ButtonProps) => <Button {...args}>{args.children || 'Button'}</Button>;
 Primary.args = {

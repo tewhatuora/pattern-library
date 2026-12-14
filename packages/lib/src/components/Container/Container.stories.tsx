@@ -62,10 +62,11 @@ export const MainAndSide: Story = {
     <Box backgroundColor="neutral5" paddingY="medium">
       <Container contentWidth="wide">
         <Row>
-          <Column columns={12} desktop={8}>
+          {/* `desktop` alone doesn't reach the wide breakpoint, so set the side-by-side widths as `columns` */}
+          <Column columns={8} mobile={12} tablet={12}>
             <Content label="Main column" />
           </Column>
-          <Column columns={12} desktop={4}>
+          <Column columns={4} mobile={12} tablet={12}>
             <Content label="Side column" />
           </Column>
         </Row>
