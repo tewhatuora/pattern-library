@@ -33,7 +33,10 @@ export const SignInPage = () => (
               <Text align="center" size="small">
                 Application name
               </Text>
-              <Button>Sign in with your Health NZ account</Button>
+              {/* Button stops at 396px wide from 768px; centre it so the space either side matches */}
+              <Box display="flex" justifyContent="center">
+                <Button>Sign in with your Health NZ account</Button>
+              </Box>
               <Text align="center" size="xsmall">
                 Need access or help signing in?{' '}
                 <TextLink size="xsmall" to="#contact-support">
