@@ -2,7 +2,11 @@ import { FormEvent, FormEventHandler, ForwardedRef, RefObject, forwardRef, useMe
 import { useTextField } from '@react-aria/textfield';
 import { useObjectRef } from '@react-aria/utils';
 
+import { clsx } from 'clsx';
+
 import { InputField, OtherInputFieldProps } from '../InputField/InputField';
+import { InputLabel } from '../InputLabel/InputLabel';
+import { InputMessage } from '../InputMessage/InputMessage';
 import { Box } from '../Box/Box';
 import { Button } from '../Button/Button';
 
@@ -29,6 +33,15 @@ export type InputSearchProps = Omit<OtherInputFieldProps, 'error' | 'disabled' |
    * @default 'Search'
    */
   submitLabel?: string;
+  /** Visible label above the field. It names the input, so `aria-label` isn't needed. */
+  label?: string;
+  /** Hint under the field, e.g. "Search the staff directory by name or email". */
+  helperText?: string;
+  /**
+   * Shows the search button. Turn it off for a search that runs as you type, as in the workforce staff search.
+   * @default true
+   */
+  showSubmitButton?: boolean;
 };
 
 const INPUT_TYPE = 'search';
@@ -58,6 +71,9 @@ export const InputSearch = forwardRef<HTMLInputElement, InputSearchProps>(
       onFocus,
       onSubmit,
       submitLabel = 'Search',
+      label,
+      helperText,
+      showSubmitButton = true,
       ...rest
     }: InputSearchProps,
     ref: ForwardedRef<HTMLInputElement>,
@@ -66,7 +82,7 @@ export const InputSearch = forwardRef<HTMLInputElement, InputSearchProps>(
     // React Aria’s `useTextField` can safely work with.
     const inputRef = useObjectRef(ref);
 
-    const { inputProps } = useTextField(
+    const { inputProps, labelProps, descriptionProps } = useTextField(
       {
         id,
         name,
@@ -74,7 +90,10 @@ export const InputSearch = forwardRef<HTMLInputElement, InputSearchProps>(
         value,
         defaultValue,
         ...rest,
-        'aria-label': rest['aria-label'] ?? (rest['aria-labelledby'] ? undefined : 'Search'),
+        label,
+        description: helperText,
+        // A visible label names the input; otherwise fall back to "Search"
+        'aria-label': rest['aria-label'] ?? (rest['aria-labelledby'] || label ? undefined : 'Search'),
         type: INPUT_TYPE,
       },
       inputRef as RefObject<HTMLInputElement>,
@@ -84,7 +103,7 @@ export const InputSearch = forwardRef<HTMLInputElement, InputSearchProps>(
       return typeof onSubmit === 'function' ? 'form' : 'div';
     }, [onSubmit]);
 
-    return (
+    const field = (
       <Box
         as={element}
         className={styles.container}
@@ -92,7 +111,7 @@ export const InputSearch = forwardRef<HTMLInputElement, InputSearchProps>(
       >
         <InputField
           {...inputProps}
-          className={styles.input}
+          className={clsx(styles.input, !showSubmitButton && styles.inputAlone)}
           clearable
           defaultValue={defaultValue}
           id={id}
@@ -105,7 +124,21 @@ export const InputSearch = forwardRef<HTMLInputElement, InputSearchProps>(
           onChange={onChange}
           onFocus={onFocus}
         />
-        <Button aria-label={submitLabel} className={styles.button} icon="search" type="submit" variant="primary" />
+        {showSubmitButton && (
+          <Button aria-label={submitLabel} className={styles.button} icon="search" type="submit" variant="primary" />
+        )}
+      </Box>
+    );
+
+    if (!label && !helperText) {
+      return field;
+    }
+
+    return (
+      <Box flexGrow={1}>
+        {!!label && <InputLabel htmlFor={inputProps.id} label={label} labelProps={labelProps} />}
+        {field}
+        {!!helperText && <InputMessage descriptionProps={descriptionProps} helperText={helperText} />}
       </Box>
     );
   },

@@ -1,4 +1,5 @@
 import { StyleRule, style } from '@vanilla-extract/css';
+import { calc } from '@vanilla-extract/css-utils';
 import { RecipeVariants, recipe } from '@vanilla-extract/recipes';
 
 import { responsiveStyle } from '../../css/responsiveStyle';
@@ -61,6 +62,21 @@ export const variants = recipe({
 });
 
 export type Variants = RecipeVariants<typeof variants>;
+
+/** Icon colour per status, from the same tokens Notice uses */
+export const iconColour = {
+  positive: style({ color: vars.color.semantic.notifications.alert.icons.positive }),
+  informative: style({ color: vars.color.semantic.notifications.alert.icons.informative }),
+  cautionary: style({ color: vars.color.semantic.notifications.alert.icons.caution }),
+  critical: style({ color: vars.color.semantic.notifications.alert.icons.critical }),
+} satisfies Record<Variant, string>;
+
+/** Title and message stacked, with a small gap */
+export const body = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: calc.divide(vars.space.xsmall.mobile, 2),
+});
 
 /** Icons stay level with the first line of the message when it wraps. */
 export const icon = style([

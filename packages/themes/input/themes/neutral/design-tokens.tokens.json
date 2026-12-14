@@ -654,6 +654,12 @@
           "value": "#ffffffff",
           "blendMode": "normal"
         },
+        "background-dark": {
+          "description": "Dark card, e.g. a highlighted stat tile. Use light text on it.",
+          "type": "color",
+          "value": "#404040ff",
+          "blendMode": "normal"
+        },
         "border": {
           "description": "",
           "type": "color",

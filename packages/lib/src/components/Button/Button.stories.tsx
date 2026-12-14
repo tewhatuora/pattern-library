@@ -11,7 +11,7 @@ export default {
   component: Button,
   argTypes: {
     variant: {
-      options: ['primary', 'secondary', 'tertiary', 'link'],
+      options: ['primary', 'secondary', 'tertiary', 'link', 'plain'],
       control: { type: 'select' },
     },
     icon: {
@@ -75,7 +75,7 @@ export default {
   },
 };
 
-const variants = ['primary', 'secondary', 'tertiary', 'link'] as const;
+const variants = ['primary', 'secondary', 'tertiary', 'link', 'plain'] as const;
 
 export const Overview = () => (
   <VariantSections>
@@ -156,9 +156,9 @@ export const Workforce = () => (
       </Variant>
     </Variants>
     <Variants minWidth="100%" title="Form buttons">
-      <Variant label="Cancel, Save as draft, Continue">
+      <Variant label='Cancel (variant="plain"), Save as draft, Continue'>
         <Stack alignItems="center" horizontal justifyContent="flexEnd" space="small">
-          <Button variant="link">Cancel</Button>
+          <Button variant="plain">Cancel</Button>
           <Button variant="secondary" width="auto">
             Save as draft
           </Button>

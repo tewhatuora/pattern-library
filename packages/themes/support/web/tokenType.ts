@@ -247,7 +247,7 @@ export interface Tokens extends NullableTokens {
         };
         divider: { dark: string; light: string };
       };
-      card: { background: string; border: string };
+      card: { background: string; backgroundDark: string; border: string };
       badge: { background: Record<'positive' | 'info' | 'neutral' | 'caution' | 'critical', string> };
       table: { header: { background: string } };
       text: {

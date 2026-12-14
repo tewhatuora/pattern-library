@@ -78,6 +78,26 @@ export const buttonVariants = {
         },
       }),
     ]),
+    // Text-only action beside other buttons, e.g. Cancel in a form button group: the secondary button's text
+    // colour, underlined only on hover
+    plain: style({
+      display: 'inline-flex',
+      height: 'auto',
+      color: vars.color.semantic.button.secondary.content.normal,
+      textDecoration: 'none',
+      borderRadius: calc.divide(vars.borderRadius.topLeft.button, 2),
+      ':hover': {
+        color: vars.color.semantic.button.secondary.content.normal,
+        textDecoration: 'underline',
+      },
+      selectors: {
+        '&[disabled], &[disabled]:hover': {
+          color: vars.color.semantic.button.secondary.content.disabled,
+          textDecoration: 'none',
+        },
+        ...getFocusSelectors(vars.color.semantic.button.secondary.highlight.focus),
+      },
+    }),
     primary: [
       filled,
       {
@@ -256,16 +276,14 @@ export const button = recipe({
     },
   },
   // Undo the bordered, padded button for the link variant
-  // Set at both breakpoints for the same reason as `small`
-  compoundVariants: [
-    {
-      variants: { variant: 'link' },
-      style: responsiveStyle({
-        mobile: { width: 'auto', maxWidth: 'none', borderWidth: 0, minHeight: 'auto', padding: 0 },
-        tablet: { width: 'auto', maxWidth: 'none', borderWidth: 0, minHeight: 'auto', padding: 0 },
-      }),
-    },
-  ],
+  // Undo the bordered, padded button for the text-only variants. Set at both breakpoints for the same reason as `small`
+  compoundVariants: (['link', 'plain'] as const).map((variant) => ({
+    variants: { variant },
+    style: responsiveStyle({
+      mobile: { width: 'auto', maxWidth: 'none', borderWidth: 0, minHeight: 'auto', padding: 0 },
+      tablet: { width: 'auto', maxWidth: 'none', borderWidth: 0, minHeight: 'auto', padding: 0 },
+    }),
+  })),
   defaultVariants: {
     variant: 'primary',
     width: 'full',

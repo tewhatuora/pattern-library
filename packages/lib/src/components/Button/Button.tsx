@@ -51,7 +51,8 @@ type AsLink = {
 
 /**
  * Triggers an action. `variant` sets the emphasis: `primary` (default) for the main action, `secondary` and
- * `tertiary` for lesser ones, `link` for an inline text-link look. Use one `primary` per view.
+ * `tertiary` for lesser ones, `link` for an inline text-link look, `plain` for a text-only action beside other
+ * buttons (e.g. Cancel). Use one `primary` per view.
  * `width="auto"` sizes the button to its label (instead of full width, up to 396px from tablet up);
  * `size="small"` is a compact 32px button for table rows and toolbars.
  * `type` defaults to `"button"`, so it never submits a form unless you set `type="submit"`.
@@ -91,7 +92,8 @@ export const Button = forwardRef((props: ButtonProps, ref: Ref<HTMLButtonElement
 
   // An empty box the size of the icon, on the other side of the label, so the label stays centred as in the design.
   // The inline link variant hugs its content, so it needs none.
-  const showSpacer = !!icon && !!children && variant !== 'link';
+  const isTextOnly = variant === 'link' || variant === 'plain';
+  const showSpacer = !!icon && !!children && !isTextOnly;
   const spacerClassName = iconStyles.variants({ variant: 'functionalIcons' });
 
   return (
@@ -122,7 +124,7 @@ export const Button = forwardRef((props: ButtonProps, ref: Ref<HTMLButtonElement
 
       {!!children && (
         <Text
-          className={variant === 'link' ? undefined : styles.label}
+          className={isTextOnly ? undefined : styles.label}
           size={size === 'small' ? 'small' : 'medium'}
           weight={weight}
         >

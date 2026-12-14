@@ -18,7 +18,9 @@ import NZGovtLogo from './nz-govt-logo.svg?component';
 // import TeWhatuOraLogoDark from '../../assets/te-whatu-ora-logo-dark.svg?component';
 
 import { ShieldedSite } from './ShieldedSite';
+import { Logo } from '../Logo/Logo';
 
+import * as containerStyles from '../Container/Container.css';
 import * as styles from './Footer.css';
 import { Navigation } from '../Navigation/Navigation';
 import { MenuListProps } from '../Navigation/MenuList';
@@ -57,6 +59,15 @@ type FooterProps = {
    * @default 'light'
    */
   variant?: ContrastVariant;
+  /**
+   * `compact`: a short footer for staff (workforce) apps, with the Health New Zealand logo on the left, the
+   * NZ Government logo on the right, a divider and the legal copy and imprint links. Social links, navigation lists
+   * and the shielded-site button aren't shown.
+   * @default 'standard'
+   */
+  layout?: 'standard' | 'compact';
+  /** With `layout="compact"`, line the content up with a `Container` of the same `contentWidth`. */
+  contentWidth?: keyof typeof containerStyles.contentWidth;
   /** Additional CSS className. (Use `__patternlibrary__` for an example) */
   className?: string;
 };
@@ -82,9 +93,94 @@ const Footer = ({
   imprintItems,
   legalCopy,
   variant,
+  layout = 'standard',
+  contentWidth,
   className,
   children,
 }: PropsWithChildren<FooterProps>) => {
+  if (layout === 'compact') {
+    return (
+      <CompactFooter
+        className={className}
+        contentWidth={contentWidth}
+        imprintItems={imprintItems}
+        legalCopy={legalCopy}
+        variant={variant}
+      />
+    );
+  }
+
+  return (
+    <StandardFooter
+      className={className}
+      imprintItems={imprintItems}
+      legalCopy={legalCopy}
+      socialLinkHrefs={socialLinkHrefs}
+      variant={variant}
+    >
+      {children}
+    </StandardFooter>
+  );
+};
+
+/** Short footer for staff apps: two logos, a divider, then the legal copy and imprint links. */
+const CompactFooter = ({
+  imprintItems,
+  legalCopy,
+  variant = 'light',
+  contentWidth,
+  className,
+}: Pick<FooterProps, 'imprintItems' | 'legalCopy' | 'variant' | 'contentWidth' | 'className'>) => {
+  if (imprintItems && imprintItems.length > 7) {
+    throw new Error('There can only be up to 7 imprint items as props of `Footer`.');
+  }
+
+  return (
+    <Box as="footer" className={clsx(styles.footer({ variant }), className)}>
+      <div className={clsx(styles.compactInner, contentWidth && containerStyles.contentWidth[contentWidth])}>
+        <Stack space="small">
+          <Box alignItems="center" display="flex" flexWrap="wrap" justifyContent="spaceBetween">
+            <Logo size="small" variant={variant} />
+            <Box className={clsx(styles.compactGovtLogo, styles.govtLogoColor[variant])}>
+              {/* @ts-expect-error `focusable` and `role` aren't in the SVG component's props, but they reach the svg */}
+              <NZGovtLogo focusable={false} role="img" />
+            </Box>
+          </Box>
+          <Divider variant={variant} />
+          <Box className={styles.compactImprint}>
+            {!!legalCopy && (
+              <Text size="xsmall" weight="regular">
+                {legalCopy}
+              </Text>
+            )}
+            {(imprintItems ?? []).map(({ text, href, component: ImprintComponent }) => (
+              <Text key={text} size="xsmall" weight="regular">
+                {ImprintComponent ? (
+                  <ImprintComponent className={styles.imprintLink}>{text}</ImprintComponent>
+                ) : href ? (
+                  <a className={styles.imprintLink} href={href}>
+                    {text}
+                  </a>
+                ) : (
+                  text
+                )}
+              </Text>
+            ))}
+          </Box>
+        </Stack>
+      </div>
+    </Box>
+  );
+};
+
+const StandardFooter = ({
+  socialLinkHrefs,
+  imprintItems,
+  legalCopy,
+  variant,
+  className,
+  children,
+}: PropsWithChildren<Omit<FooterProps, 'layout' | 'contentWidth'>>) => {
   const numChildren = Children.count(children);
 
   if (numChildren > 5) {

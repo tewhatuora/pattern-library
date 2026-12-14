@@ -58,6 +58,15 @@ export const Overview: Story = {
           </Variant>
         ))}
       </Variants>
+      <Variants minWidth="260px" title="With title">
+        {variants.map((variant) => (
+          <Variant key={variant} label={variant}>
+            <Alert title="Safety check complete" variant={variant}>
+              You can proceed with onboarding. The check expires on 22 Oct 2029.
+            </Alert>
+          </Variant>
+        ))}
+      </Variants>
       <Variants minWidth="260px" title="Alternative icon">
         <Variant label="informative, document icon">
           <Alert alternativeIcon="document" variant="informative">

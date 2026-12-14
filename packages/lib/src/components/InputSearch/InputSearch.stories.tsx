@@ -90,6 +90,25 @@ export const Overview = () => (
         />
       </Variant>
     </Variants>
+    <Variants minWidth="420px" title="Label and hint">
+      <Variant label="label, helperText">
+        <InputSearch
+          helperText="Search the staff directory by name or email"
+          id="search-labelled"
+          label="Manager name"
+          name="manager"
+        />
+      </Variant>
+      <Variant label="showSubmitButton={false} (workforce staff search)">
+        <InputSearch
+          helperText="Search the staff directory by name or email"
+          id="search-no-button"
+          label="Manager name"
+          name="manager-no-button"
+          showSubmitButton={false}
+        />
+      </Variant>
+    </Variants>
   </VariantSections>
 );
 Overview.parameters = { controls: { disable: true } };

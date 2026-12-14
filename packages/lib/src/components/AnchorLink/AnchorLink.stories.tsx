@@ -123,6 +123,11 @@ export const Overview = () => (
           Anchor link
         </AnchorLink>
       </Variant>
+      <Variant label="hideUnderline">
+        <AnchorLink hideUnderline to="#">
+          Anchor link
+        </AnchorLink>
+      </Variant>
       <Variant label="Visited (links to this page)">
         <AnchorLink to="">Anchor link</AnchorLink>
       </Variant>
@@ -140,6 +145,19 @@ export const Overview = () => (
       </Variant>
       <Variant label="Long label wraps">
         <AnchorLink to="#">A long anchor link label that wraps onto a second line when space runs out</AnchorLink>
+      </Variant>
+      <Variant label='Contents list: noIcon, noVisited, hideUnderline, size="small"'>
+        <nav aria-label="On this page">
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: vars.space.xsmall.mobile }}>
+            {['Case summary', 'Key dates', 'Worker details', 'Role and placement'].map((label) => (
+              <li key={label}>
+                <AnchorLink hideUnderline noIcon noVisited size="small" to="#">
+                  {label}
+                </AnchorLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Variant>
     </Variants>
   </VariantSections>

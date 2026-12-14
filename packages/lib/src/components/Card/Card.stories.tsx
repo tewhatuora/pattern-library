@@ -4,6 +4,7 @@ import { Column } from '../Columns/Column';
 import { Row } from '../Columns/Row';
 import { Card, CardProps } from './Card';
 import { Text } from '../Text/Text';
+import { Heading } from '../Heading/Heading';
 import { Stack } from '../Stack/Stack';
 
 import { Container } from '../Container/Container';
@@ -57,11 +58,43 @@ export const Overview = () => (
       </Variant>
     </Variants>
     <Variants minWidth="240px" title="Border colour">
+      <Variant label="border (theme card border)">
+        <Card border noShadow>
+          {shortText}
+        </Card>
+      </Variant>
       {(['primary25', 'primary100', 'secondary100', 'tertiary100'] as const).map((border) => (
         <Variant key={border} label={`border="${border}"`}>
           <Card border={border}>{shortText}</Card>
         </Variant>
       ))}
+    </Variants>
+    <Variants minWidth="240px" title="Tone">
+      <Variant label='tone="dark"'>
+        <Card tone="dark">{shortText}</Card>
+      </Variant>
+    </Variants>
+    <Variants minWidth="100%" title="Stat tiles (workforce dashboard)">
+      <Variant label='First tile tone="dark", others border'>
+        <Row>
+          {[
+            ['Requires your action', '17', 'Yours to action'],
+            ['In progress', '9', 'With central team'],
+            ['Approaching expiry', '0', 'Within 90 days'],
+            ['Expired checks', '0', 'Renew now'],
+          ].map(([label, value, caption], i) => (
+            <Column columns={3} key={label} mobile={12}>
+              <Card border={i > 0 || undefined} noShadow tone={i === 0 ? 'dark' : 'default'}>
+                <Stack space="xsmall">
+                  <Text size="small">{label}</Text>
+                  <Heading level={2}>{value}</Heading>
+                  <Text size="xsmall">{caption}</Text>
+                </Stack>
+              </Card>
+            </Column>
+          ))}
+        </Row>
+      </Variant>
     </Variants>
     <Variants minWidth="240px" title="Long content">
       <Variant label="Several paragraphs">
