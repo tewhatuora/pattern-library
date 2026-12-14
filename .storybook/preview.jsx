@@ -60,6 +60,7 @@ const preview = {
             'RadioGroup', // RadioButton
             'InputSearch', // Search
             'Tabs', // Tab
+            'Table',
             'Tag',
             'TextLink', // Text link
             'TextLinkButton',
