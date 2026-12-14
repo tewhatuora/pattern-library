@@ -132,7 +132,7 @@ const HeaderTeWhatuOraLogo = forwardRef<HTMLAnchorElement, HeaderTeWhatuOraLogoP
 
     return (
       <a className={clsx(styles.logo, className)} ref={ref} {...props}>
-        <ScreenReadersOnly>Ministry of Health | Manatū Hauora</ScreenReadersOnly>
+        <ScreenReadersOnly>Health New Zealand | Te Whatu Ora</ScreenReadersOnly>
         <LogoEl />
       </a>
     );

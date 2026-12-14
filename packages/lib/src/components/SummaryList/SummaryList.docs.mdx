@@ -1,0 +1,14 @@
+### Description
+Label and value pairs for reading a record, such as a case summary. Each label is bold with its value below it and a
+light line underneath. Pairs sit in two columns from 768px up and stack into one column on smaller screens. It is a
+description list (`dl`), so screen readers announce each label with its value.
+
+### When to use it
+Use a summary list to show the details of one record that the user reads but doesn't change on this screen.
+
+### When not to use it
+Do not use it to compare many records: use Table. Do not use it for values in a form the user is filling in: use a
+read-only field (`InputText readOnly`), so the form keeps its layout.
+
+### Related components
+Table, InputText (read-only), Card.

@@ -108,6 +108,16 @@ export const Overview = () => (
           showSubmitButton={false}
         />
       </Variant>
+      <Variant label="required (red asterisk on the label)">
+        <InputSearch
+          helperText="Search the staff directory by name or email"
+          id="search-required"
+          label="Manager name"
+          name="manager-required"
+          required
+          showSubmitButton={false}
+        />
+      </Variant>
     </Variants>
   </VariantSections>
 );

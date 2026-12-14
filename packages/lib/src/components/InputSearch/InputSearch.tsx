@@ -14,7 +14,7 @@ import * as styles from './InputSearch.css';
 
 export const InputSearchStyles = styles;
 
-export type InputSearchProps = Omit<OtherInputFieldProps, 'error' | 'disabled' | 'required'> & {
+export type InputSearchProps = Omit<OtherInputFieldProps, 'error' | 'disabled'> & {
   /**
    * Called when the search is submitted, by Enter or the search button. Setting it wraps the field in a
    * `form`; without it there is no form and the button does nothing. The event isn't prevented, so call
@@ -42,6 +42,11 @@ export type InputSearchProps = Omit<OtherInputFieldProps, 'error' | 'disabled' |
    * @default true
    */
   showSubmitButton?: boolean;
+  /**
+   * Add `*` to the label when `required`. Only shows with a `label`.
+   * @default true
+   */
+  showRequiredAsterisk?: boolean;
 };
 
 const INPUT_TYPE = 'search';
@@ -74,6 +79,8 @@ export const InputSearch = forwardRef<HTMLInputElement, InputSearchProps>(
       label,
       helperText,
       showSubmitButton = true,
+      required,
+      showRequiredAsterisk = true,
       ...rest
     }: InputSearchProps,
     ref: ForwardedRef<HTMLInputElement>,
@@ -118,6 +125,7 @@ export const InputSearch = forwardRef<HTMLInputElement, InputSearchProps>(
           name={name}
           placeholder={placeholder}
           ref={inputRef}
+          required={required}
           type={INPUT_TYPE}
           value={value}
           onBlur={onBlur}
@@ -136,7 +144,14 @@ export const InputSearch = forwardRef<HTMLInputElement, InputSearchProps>(
 
     return (
       <Box flexGrow={1}>
-        {!!label && <InputLabel htmlFor={inputProps.id} label={label} labelProps={labelProps} />}
+        {!!label && (
+          <InputLabel
+            htmlFor={inputProps.id}
+            label={label}
+            labelProps={labelProps}
+            required={showRequiredAsterisk && required}
+          />
+        )}
         {field}
         {!!helperText && <InputMessage descriptionProps={descriptionProps} helperText={helperText} />}
       </Box>

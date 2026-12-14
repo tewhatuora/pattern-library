@@ -13,6 +13,8 @@ const focusColor = vars.color.semantic.controls.highlight.focus;
 export const scroll = style({
   overflowX: 'auto',
   width: '100%',
+  // Contains absolutely positioned content, such as visually hidden header text, so it can't widen the page
+  position: 'relative',
   // Lets the caption size itself to this box (100cqw) instead of the wider table
   containerType: 'inline-size',
   // Draw the focus outline inside the box, so the overflow doesn't clip it

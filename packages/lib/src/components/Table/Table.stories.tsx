@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { expect, userEvent, within } from 'storybook/test';
 
 import { Badge } from '../Badge/Badge';
 import { Button } from '../Button/Button';
@@ -152,6 +153,25 @@ export const Overview = () => (
   </VariantSections>
 );
 Overview.parameters = { controls: { disable: true } };
+
+/** Activating a sortable heading flips its order and leaves the other sortable column unsorted */
+export const Sorting = () => <SortableExample />;
+Sorting.parameters = { controls: { disable: true } };
+Sorting.play = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  const canvas = within(canvasElement);
+  const [name, clinic] = canvas.getAllByRole('columnheader');
+
+  await expect(name).toHaveAttribute('aria-sort', 'ascending');
+  await expect(clinic).toHaveAttribute('aria-sort', 'none');
+
+  await userEvent.click(within(name).getByRole('button'));
+  await expect(name).toHaveAttribute('aria-sort', 'descending');
+  await expect(canvas.getAllByRole('rowheader')[0]).toHaveTextContent('Sam Smith');
+
+  await userEvent.click(within(clinic).getByRole('button'));
+  await expect(clinic).toHaveAttribute('aria-sort', 'ascending');
+  await expect(name).toHaveAttribute('aria-sort', 'none');
+};
 
 type CaseRow = {
   worker: string;

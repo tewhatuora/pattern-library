@@ -43,6 +43,7 @@ import ArrowLeft from '../../icons/functional/ArrowLeft.svg?component';
 import ArrowDown from '../../icons/functional/ArrowDown.svg?component';
 import Filter from '../../icons/functional/Filter.svg?component';
 import Sort from '../../icons/functional/Sort.svg?component';
+import Check from '../../icons/functional/Check.svg?component';
 // Social
 import Facebook from '../../icons/social/Facebook.svg?component';
 import Instagram from '../../icons/social/Instagram.svg?component';
@@ -96,6 +97,7 @@ export type IconType =
   | 'arrow_left'
   | 'arrow_down'
   | 'sort'
+  | 'check'
   | 'facebook'
   | 'instagram'
   | 'linkedin'
@@ -152,6 +154,7 @@ export const functional: IconMap = {
   arrow_left: ArrowLeft,
   arrow_down: ArrowDown,
   sort: Sort,
+  check: Check,
   filter: Filter,
 };
 
