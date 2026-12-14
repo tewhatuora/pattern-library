@@ -49,15 +49,15 @@ export const FormPage = () => {
   return (
     <AppPage
       band={
-        <Row>
-          <Column center columns={8} mobile={12} tablet={12}>
-            <StepTracker.Root label="Form progress">
-              <StepTracker.Step status="current">Details</StepTracker.Step>
-              <StepTracker.Step>Documents</StepTracker.Step>
-              <StepTracker.Step>Review</StepTracker.Step>
-            </StepTracker.Root>
-          </Column>
-        </Row>
+        // A borderless card on the white band: invisible, but with the same padding as the cards below, so the first
+        // and last steps line up with their content in every theme
+        <Card noShadow>
+          <StepTracker.Root label="Form progress">
+            <StepTracker.Step status="current">Details</StepTracker.Step>
+            <StepTracker.Step>Documents</StepTracker.Step>
+            <StepTracker.Step>Review</StepTracker.Step>
+          </StepTracker.Root>
+        </Card>
       }
       breadcrumbs={
         <Breadcrumbs>

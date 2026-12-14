@@ -44,7 +44,10 @@ const stepBase = style({
 });
 
 export const step = styleVariants({
-  // Steps share the width; the marker sits above a centred label, and the line joins marker centres
+  // The tracker fills its container: the first marker starts at the left edge, the last ends at the right edge, and the
+  // markers are evenly spaced. The first and last steps take half a share of the width plus half a marker, the middle
+  // steps a full share. Labels sit under their marker: left-aligned first, right-aligned last, centred in between.
+  // Each line runs from its marker to the next one.
   horizontal: [
     stepBase,
     {
@@ -58,6 +61,16 @@ export const step = styleVariants({
         left: calc.add('50%', HALF_MARKER, vars.space.xsmall.mobile),
         right: calc.add('-50%', HALF_MARKER, vars.space.xsmall.mobile),
         height: vars.borderWidth.small,
+      },
+      selectors: {
+        '&:first-child, &:last-child': { flex: `0.5 1 ${HALF_MARKER}` },
+        '&:first-child': { alignItems: 'flex-start', textAlign: 'left' },
+        '&:last-child': { alignItems: 'flex-end', textAlign: 'right' },
+        // From the first marker to the next one, which sits as far into its step as this step is wide, less a marker
+        '&:first-child::after': {
+          left: calc.add(MARKER, vars.space.xsmall.mobile),
+          right: calc.add(calc.multiply(calc.subtract('100%', MARKER), -1), vars.space.xsmall.mobile),
+        },
       },
     },
   ],
