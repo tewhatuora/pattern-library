@@ -1,3 +1,5 @@
+import { MINIMAL_VIEWPORTS } from 'storybook/viewport';
+
 import { ThemeProvider } from '../packages/lib/src';
 
 import { neutral, webSelfService } from '../packages/themes';
@@ -13,6 +15,13 @@ const sbParameters = {
   // with a comment saying why, rather than relaxing this.
   a11y: { test: 'error' },
   backgrounds: { disable: true },
+  viewport: {
+    options: {
+      ...MINIMAL_VIEWPORTS,
+      // Common workforce screen width. Storybook's own Desktop option stops at 1280
+      desktopLarge: { name: 'Large desktop', styles: { width: '1440px', height: '900px' }, type: 'desktop' },
+    },
+  },
   docs: {
     source: {
       type: 'code',
