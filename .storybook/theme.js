@@ -1,36 +1,52 @@
 import { create } from 'storybook/theming';
 
+// Storybook's own interface, the same for every theme. Light, so Storybook's built-in contrast holds everywhere
+// (its single "muted" colour can't suit a dark sidebar and a light toolbar at once). Colours are the Health NZ
+// emerald family; every text pair is at least 4.5:1 and every border or icon at least 3:1.
+const emerald = '#004d51'; // 9.6:1 on white, 8.3:1 on the sidebar
+const text = '#1c1c1c';
+const muted = '#4a5759'; // 6.5:1 on the sidebar, 7.5:1 on white
+
 export default create({
   base: 'light',
   brandTitle: 'Pattern Library',
   brandUrl: '/',
   brandImage: './patternlibrary.svg',
+  brandTarget: '_self',
 
-  colorPrimary: '#002E6E',
-  colorSecondary: '#0071BC',
+  colorPrimary: emerald,
+  colorSecondary: emerald,
 
   // UI
-  appBg: '#002E6E',
-  appContentBg: '#fff',
-  appBorderColor: '#7E94B5',
+  appBg: '#f0f3f8',
+  appContentBg: '#ffffff',
+  appPreviewBg: '#ffffff',
+  appHoverBg: '#e6f0f0',
+  appBorderColor: '#d5dbe0',
   appBorderRadius: 8,
 
   // Typography
-  fontBase: '"Fira Sans", sans-serif',
+  fontBase: '"Public Sans", sans-serif',
   fontCode: 'monospace',
 
-  // Text colors
-  textColor: '#002E6E', //'#fff',
-  textInverseColor: 'rgba(255,255,255,0.9)',
+  // Text colours
+  textColor: text,
+  textInverseColor: '#ffffff',
+  textMutedColor: muted,
 
-  // Toolbar default and active colors
-  barTextColor: '#002E6E',
-  barSelectedColor: '#002E6E',
-  barBg: '#eceff4',
+  // Toolbar default and active colours
+  barTextColor: muted,
+  barHoverColor: emerald,
+  barSelectedColor: emerald,
+  barBg: '#ffffff',
 
-  // Form colors
-  inputBg: 'white',
-  inputBorder: '#7E94B5',
-  inputTextColor: '#002E6E',
+  // Form colours
+  buttonBg: '#ffffff',
+  buttonBorder: '#595959',
+  booleanBg: '#e6f0f0',
+  booleanSelectedBg: '#ffffff',
+  inputBg: '#ffffff',
+  inputBorder: '#595959',
+  inputTextColor: text,
   inputBorderRadius: 8,
 });

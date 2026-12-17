@@ -4,6 +4,8 @@ import { ThemeProvider } from '../packages/lib/src';
 
 import { neutral, webSelfService } from '../packages/themes';
 
+import storybookTheme from './theme';
+
 const themes = {
   [neutral.className]: neutral,
   [webSelfService.className]: webSelfService,
@@ -23,6 +25,8 @@ const sbParameters = {
     },
   },
   docs: {
+    // Docs pages use the same accessible Storybook theme as the sidebar and toolbar
+    theme: storybookTheme,
     source: {
       type: 'code',
       excludeDecorators: true,
