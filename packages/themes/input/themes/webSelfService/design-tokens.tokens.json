@@ -607,6 +607,12 @@
             "value": "#ffffffff",
             "blendMode": "normal"
           },
+          "header-utility": {
+            "description": "Thin utility bar above the header's main bar. Use light text on it.",
+            "type": "color",
+            "value": "#192849ff",
+            "blendMode": "normal"
+          },
           "footer-dark": {
             "description": "",
             "type": "color",
@@ -643,6 +649,12 @@
             "description": "Focus state for interactive elements",
             "type": "color",
             "value": "#ffffffff",
+            "blendMode": "normal"
+          },
+          "accent": {
+            "description": "Accent line, e.g. the line beside a contents list.",
+            "type": "color",
+            "value": "#192849ff",
             "blendMode": "normal"
           }
         }
@@ -1428,13 +1440,7 @@
           "value": "#ffffffff",
           "blendMode": "normal"
         },
-        "grey": {
-          "description": "",
-          "type": "color",
-          "value": "#808080ff",
-          "blendMode": "normal"
-        },
-        "black": {
+        "default": {
           "description": "",
           "type": "color",
           "value": "#000000ff",
@@ -1533,98 +1539,6 @@
         "value": "#451289ff",
         "blendMode": "normal"
       }
-    },
-    "core": {
-      "dark blue": {
-        "description": "",
-        "type": "color",
-        "value": "#192849ff",
-        "blendMode": "normal"
-      },
-      "mid blue": {
-        "description": "",
-        "type": "color",
-        "value": "#2a3b5dff",
-        "blendMode": "normal"
-      },
-      "dark aqua": {
-        "description": "",
-        "type": "color",
-        "value": "#03aab3ff",
-        "blendMode": "normal"
-      },
-      "vibrant aqua": {
-        "description": "",
-        "type": "color",
-        "value": "#7ee3ebff",
-        "blendMode": "normal"
-      },
-      "bright aqua": {
-        "description": "",
-        "type": "color",
-        "value": "#6be4c4ff",
-        "blendMode": "normal"
-      },
-      "mid aqua": {
-        "description": "",
-        "type": "color",
-        "value": "#bdfaffff",
-        "blendMode": "normal"
-      },
-      "purple": {
-        "description": "",
-        "type": "color",
-        "value": "#451289ff",
-        "blendMode": "normal"
-      },
-      "vibrant purple": {
-        "description": "",
-        "type": "color",
-        "value": "#783eebff",
-        "blendMode": "normal"
-      },
-      "pale purple": {
-        "description": "",
-        "type": "color",
-        "value": "#ece8f3ff",
-        "blendMode": "normal"
-      },
-      "cobalt": {
-        "description": "",
-        "type": "color",
-        "value": "#003399ff",
-        "blendMode": "normal"
-      },
-      "emerald": {
-        "description": "",
-        "type": "color",
-        "value": "#004d51ff",
-        "blendMode": "normal"
-      },
-      "mandarin": {
-        "description": "",
-        "type": "color",
-        "value": "#f2aa67ff",
-        "blendMode": "normal"
-      },
-      "buttercup": {
-        "description": "",
-        "type": "color",
-        "value": "#ffdd8cff",
-        "blendMode": "normal"
-      },
-      "pale aqua": {
-        "description": "",
-        "type": "color",
-        "value": "#e9fcfeff",
-        "blendMode": "normal"
-      },
-      "pale blue": {
-        "description": "",
-        "type": "color",
-        "value": "#eaf2feff",
-        "blendMode": "normal"
-      }
     }
   },
   "gradient": {
@@ -1689,24 +1603,6 @@
       }
     },
     "gradient": {
-      "red-colbolt": {
-        "description": "",
-        "type": "custom-gradient",
-        "value": {
-          "gradientType": "linear",
-          "rotation": 290.99999999903207,
-          "stops": [
-            {
-              "position": 0.28,
-              "color": "#f60101ff"
-            },
-            {
-              "position": 0.9,
-              "color": "#0008ffff"
-            }
-          ]
-        }
-      },
       "header": {
         "description": "",
         "type": "custom-gradient",
@@ -1721,136 +1617,6 @@
             {
               "position": 1,
               "color": "#41236aff"
-            }
-          ]
-        }
-      },
-      "turquoise-blue": {
-        "description": "",
-        "type": "custom-gradient",
-        "value": {
-          "gradientType": "linear",
-          "rotation": 90,
-          "stops": [
-            {
-              "position": 0,
-              "color": "#03aab3ff"
-            },
-            {
-              "position": 0.54,
-              "color": "#152d48ff"
-            }
-          ]
-        }
-      },
-      "aqua-cobolt": {
-        "description": "",
-        "type": "custom-gradient",
-        "value": {
-          "gradientType": "linear",
-          "rotation": 290.99999999903207,
-          "stops": [
-            {
-              "position": 0.17,
-              "color": "#00c3ceff"
-            },
-            {
-              "position": 0.94,
-              "color": "#0008ffff"
-            }
-          ]
-        }
-      },
-      "blue-green": {
-        "description": "",
-        "type": "custom-gradient",
-        "value": {
-          "gradientType": "linear",
-          "rotation": 290.99999999903207,
-          "stops": [
-            {
-              "position": 0,
-              "color": "#4617afff"
-            },
-            {
-              "position": 0.84,
-              "color": "#00c3ceff"
-            }
-          ]
-        }
-      },
-      "blue-transparent gradient": {
-        "description": "",
-        "type": "custom-gradient",
-        "value": {
-          "gradientType": "linear",
-          "rotation": 180,
-          "stops": [
-            {
-              "position": 0,
-              "color": "#192849ff"
-            },
-            {
-              "position": 0.5,
-              "color": "#1928494d"
-            }
-          ]
-        }
-      },
-      "blue-pink gradient": {
-        "description": "",
-        "type": "custom-gradient",
-        "value": {
-          "gradientType": "linear",
-          "rotation": 90,
-          "stops": [
-            {
-              "position": 0,
-              "color": "#00b5ffff"
-            },
-            {
-              "position": 1,
-              "color": "#ff64e9ff"
-            }
-          ]
-        }
-      },
-      "turquoise-purple": {
-        "description": "",
-        "type": "custom-gradient",
-        "value": {
-          "gradientType": "linear",
-          "rotation": 360,
-          "stops": [
-            {
-              "position": 0,
-              "color": "#5a0ac5ff"
-            },
-            {
-              "position": 0.5,
-              "color": "#26298aff"
-            },
-            {
-              "position": 1,
-              "color": "#03aab3ff"
-            }
-          ]
-        }
-      },
-      "pink": {
-        "description": "",
-        "type": "custom-gradient",
-        "value": {
-          "gradientType": "linear",
-          "rotation": 90,
-          "stops": [
-            {
-              "position": 0,
-              "color": "#ffe8f4ff"
-            },
-            {
-              "position": 1,
-              "color": "#ffe8f4ff"
             }
           ]
         }
@@ -1874,7 +1640,7 @@
         }
       },
       "mesh": {
-        "pale aqua mesh": {
+        "hero-block": {
           "0": {
             "type": "custom-gradient",
             "value": {

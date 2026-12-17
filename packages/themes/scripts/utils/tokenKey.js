@@ -13,7 +13,7 @@ const fixName = (name) => NAME_FIXES[name] ?? name;
  * Join Figma name parts into a camelCase identifier.
  * Any non-alphanumeric character is a word break. Existing camelCase is kept,
  * so already-normalised keys are unchanged.
- * e.g. ('primary', '100') => 'primary100', ('core', 'dark blue') => 'coreDarkBlue',
+ * e.g. ('primary', '100') => 'primary100', ('neutral', '75') => 'neutral75',
  * 'link-hover&focus' => 'linkHoverFocus', 'fontWeight' => 'fontWeight'
  * @param {...string} parts Name parts, e.g. group and token name
  * @return {string} camelCase key

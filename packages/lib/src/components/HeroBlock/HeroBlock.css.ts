@@ -102,8 +102,8 @@ export const paleBlueGradient = style({
   position: 'absolute',
   inset: 0,
   backgroundBlendMode: 'color-burn',
-  background: `${vars.gradient.mesh.paleAquaMesh[0]},
-               ${vars.gradient.mesh.paleAquaMesh[1]}`,
+  background: `${vars.gradient.mesh.heroBlock[0]},
+               ${vars.gradient.mesh.heroBlock[1]}`,
 });
 
 export const headingContainer = style([

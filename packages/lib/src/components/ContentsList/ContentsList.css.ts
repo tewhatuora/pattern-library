@@ -1,14 +1,13 @@
 import { style } from '@vanilla-extract/css';
 
-import { atoms } from '../../css/atoms/atoms';
 import { globalTextStyle } from '../../hooks/typography';
 import { responsiveStyle } from '../../css/responsiveStyle';
 import { vars } from '../../themes/vars.css';
 
-// The navy line on the left, as in the design. Same palette navy as the header's utility bar.
+// The accent line on the left, as in the design
 export const nav = style([
-  atoms({ borderColor: 'coreDarkBlue' }),
   {
+    borderLeftColor: vars.color.semantic.structure.divider.accent,
     borderLeftWidth: vars.borderWidth.small,
     borderLeftStyle: 'solid',
   },

@@ -66,21 +66,9 @@ export type GradientTokens = {
     };
   };
   mesh: {
-    paleAquaMesh: GradientMesh;
+    heroBlock: GradientMesh;
   };
-  plain: Record<
-    | 'footerHorizontal'
-    | 'pink'
-    | 'redCobalt'
-    | 'header'
-    | 'turquoiseBlue'
-    | 'aquaCobalt'
-    | 'blueGreen'
-    | 'blueTransparentGradient'
-    | 'bluePinkGradient'
-    | 'turquoisePurple',
-    GradientCSS
-  >;
+  plain: Record<'footerHorizontal' | 'header', GradientCSS>;
 };
 
 export type NullableTokens = {
@@ -219,33 +207,18 @@ export interface Tokens extends NullableTokens {
     transparent100: string;
     gradientFooterBackground: string;
 
-    coreDarkBlue: string;
-    coreMidBlue: string;
-    coreDarkAqua: string;
-    coreVibrantAqua: string;
-    coreBrightAqua: string;
-    coreMidAqua: string;
-    corePurple: string;
-    coreVibrantPurple: string;
-    corePalePurple: string;
-    coreCobalt: string;
-    coreEmerald: string;
-    coreMandarin: string;
-    coreButtercup: string;
-    corePaleAqua: string;
-    corePaleBlue: string;
-
     semantic: {
       structure: {
         background: {
           base: string;
           headerLight: string;
+          headerUtility: string;
           footerDark: string;
           footerLight: string;
           overlay: string;
           footerDarkBackground: string;
         };
-        divider: { dark: string; light: string };
+        divider: { dark: string; light: string; accent: string };
       };
       card: { background: string; backgroundDark: string; border: string };
       badge: { background: Record<'positive' | 'info' | 'neutral' | 'caution' | 'critical', string> };
@@ -380,7 +353,7 @@ export interface Tokens extends NullableTokens {
         border: { active: string; inactive: string; hover: string };
         highlight: { focus: string };
       };
-      icons: { dark: string; light: string; grey: string; black: string };
+      icons: { dark: string; light: string; default: string };
       menu: {
         list: {
           background: { darkened: string; normal: string };

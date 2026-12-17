@@ -192,12 +192,10 @@ export const mainInner = style([
   },
 ]);
 
-// Thin bar above the main bar. The navy is the palette's core dark blue, the same in every theme.
+// Thin bar above the main bar
 export const utilityBar = style([
-  atoms({
-    backgroundColor: 'coreDarkBlue',
-  }),
   {
+    backgroundColor: vars.color.semantic.structure.background.headerUtility,
     color: vars.color.semantic.text.copy.light,
   },
   responsiveStyle({

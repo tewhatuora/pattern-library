@@ -262,7 +262,7 @@ export const socialIcon = style({
 
 export const socialIcons = styleVariants({
   light: {
-    color: vars.color.semantic.icons.black,
+    color: vars.color.semantic.icons.default,
   },
   dark: {
     color: vars.color.semantic.icons.light,

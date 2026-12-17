@@ -23,7 +23,7 @@ export const Overview = () => (
         <Logo />
       </Variant>
       <Variant label='variant="dark"'>
-        <Box backgroundColor="coreDarkBlue" padding="small">
+        <Box backgroundColor="secondary110" padding="small">
           <Logo variant="dark" />
         </Box>
       </Variant>

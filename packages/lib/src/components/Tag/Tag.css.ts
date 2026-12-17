@@ -49,7 +49,7 @@ export const closeButton = style({
 });
 
 globalStyle(`${closeButton} circle`, {
-  fill: vars.color.semantic.icons.black,
+  fill: vars.color.semantic.icons.default,
 });
 
 export const icon = style({
