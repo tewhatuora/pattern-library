@@ -57,6 +57,51 @@ export const footerDarkGradient = style({
   background: `${vars.gradient.semantic.structure.background.footerDarkVerticalGradient}, ${vars.gradient.semantic.structure.background.footerDarkHorizontalGradient}`,
 });
 
+// ##### Compact layout #####
+
+export const compactInner = style([
+  {
+    boxSizing: 'border-box',
+  },
+  responsiveStyle({
+    mobile: {
+      paddingTop: vars.space.medium.mobile,
+      paddingBottom: vars.space.medium.mobile,
+      paddingLeft: vars.space.xsmall.mobile,
+      paddingRight: vars.space.xsmall.mobile,
+    },
+    tablet: {
+      paddingTop: vars.space.medium.tablet,
+      paddingBottom: vars.space.medium.tablet,
+      paddingLeft: vars.space.large.tablet,
+      paddingRight: vars.space.large.tablet,
+    },
+  }),
+]);
+
+// Smaller than the standard footer's 272px; the design has no token for logo sizes
+export const compactGovtLogo = style([
+  {
+    lineHeight: 0,
+  },
+  responsiveStyle({
+    mobile: { width: rem(140) },
+    tablet: { width: rem(180) },
+  }),
+]);
+
+globalStyle(`${compactGovtLogo} > svg`, {
+  width: '100%',
+  height: 'auto',
+});
+
+export const compactImprint = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  columnGap: vars.space.small.mobile,
+  rowGap: calc.divide(vars.space.xsmall.mobile, 2),
+});
+
 // ##### First row #####
 
 export const logoWrapper = style({
@@ -217,7 +262,7 @@ export const socialIcon = style({
 
 export const socialIcons = styleVariants({
   light: {
-    color: vars.color.semantic.icons.black,
+    color: vars.color.semantic.icons.default,
   },
   dark: {
     color: vars.color.semantic.icons.light,

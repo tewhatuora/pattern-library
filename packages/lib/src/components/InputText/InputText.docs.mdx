@@ -9,6 +9,11 @@ Use InputText to enable users to enter free text during a form submission
 ### When not to use it
 Do not use InputText if you require users to enter values from a predefined list
 
+### Read-only
+Set `readOnly` for a value the user can see and select but not change, such as details filled in from a staff profile.
+It shows as a filled box with no border and is still sent with the form. Use `disabled` only for a field that doesn't
+apply yet. To show a whole record that can't be edited, use SummaryList instead.
+
 ### Related components
 - <LinkTo kind="Transactional Components/InputLabel">InputLabel</LinkTo>
 - <LinkTo kind="Transactional Components/InputField">InputField</LinkTo>

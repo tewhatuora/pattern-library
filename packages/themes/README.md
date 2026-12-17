@@ -33,7 +33,7 @@ Available themes: `neutral` and `webSelfService`.
 
 Every token key is camelCase, so all tokens can be read with dot access. Any non-alphanumeric character in a Figma name is a word break:
 
-- **Palette colours** join group and name: `primary / 100` → `color.primary100`, `core / dark blue` → `color.coreDarkBlue`.
+- **Palette colours** join group and name: `primary / 100` → `color.primary100`, `neutral / 75` → `color.neutral75`.
 - **Nested tokens** keep their structure: `footer-dark-vertical gradient` → `gradient.semantic.structure.background.footerDarkVerticalGradient`, `link-hover&focus` → `textDecoration.linkHoverFocus`.
 
 Misspelt Figma names are corrected in `scripts/utils/tokenKey.js` (`NAME_FIXES`). Remove an entry once the name is fixed in Figma.

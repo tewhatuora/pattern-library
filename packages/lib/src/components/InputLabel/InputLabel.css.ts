@@ -28,6 +28,11 @@ export const labelText = style({
   gridRow: 1,
 });
 
+// The `*` that marks a required field, in the error colour as in the workforce designs
+export const requiredMarker = style({
+  color: vars.color.semantic.text.copy.error,
+});
+
 export const subheading = style({
   gridColumn: '1 / -1',
   gridRow: 2,

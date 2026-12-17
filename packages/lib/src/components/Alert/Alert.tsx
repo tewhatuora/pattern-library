@@ -1,4 +1,5 @@
 import { PropsWithChildren, ReactNode, useCallback, useRef, useState } from 'react';
+import { clsx } from 'clsx';
 
 import { Text } from '../Text/Text';
 import { Box } from '../Box/Box';
@@ -14,6 +15,8 @@ export const AlertStyles = styles;
 export type AlertProps = {
   /** Sets colours and the default icon: `positive` (tick), `informative` (info), `cautionary` (alert), `critical` (warning). */
   variant: styles.Variant;
+  /** Bold title line above the message, e.g. "Request complete". */
+  title?: ReactNode;
   /** Message text. Rendered in small text, so keep it short. */
   children?: ReactNode;
   /** Replaces the default icon for the variant. */
@@ -38,7 +41,14 @@ const iconMap: Record<styles.Variant, IconType> = {
  *   Your session has expired.
  * </Alert>
  */
-export const Alert = ({ variant, children, alternativeIcon, onClose, ...boxProps }: PropsWithChildren<AlertProps>) => {
+export const Alert = ({
+  variant,
+  title,
+  children,
+  alternativeIcon,
+  onClose,
+  ...boxProps
+}: PropsWithChildren<AlertProps>) => {
   // for closing alert
   const [isClosed, setIsClosed] = useState(false);
   const alertRef = useRef<HTMLElement>(null);
@@ -68,8 +78,21 @@ export const Alert = ({ variant, children, alternativeIcon, onClose, ...boxProps
       {...boxProps}
     >
       <Box className={styles.contentWrapper}>
-        <Icon className={styles.icon} icon={alternativeIcon || iconMap[variant]} variant="functionalIcons" />
-        <Text className={styles.text}>{children}</Text>
+        <Icon
+          className={clsx(styles.icon, styles.iconColour[variant])}
+          icon={alternativeIcon || iconMap[variant]}
+          variant="functionalIcons"
+        />
+        {title ? (
+          <Box className={styles.body}>
+            <Text className={styles.text} weight="bold">
+              {title}
+            </Text>
+            {!!children && <Text>{children}</Text>}
+          </Box>
+        ) : (
+          <Text className={styles.text}>{children}</Text>
+        )}
       </Box>
       {!!onClose && <CloseButton className={styles.closeButton} onClose={handleClose} />}
     </Box>

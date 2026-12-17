@@ -155,3 +155,42 @@ Default.decorators = [
     </div>
   ),
 ];
+
+/**
+ * Workforce app header: a thin utility bar, then the dark bar with the logo, app name, main navigation and the
+ * signed-in person. Content lines up with `Container contentWidth="wide"`. Below 1024px the navigation and account
+ * details hide and the menu button shows: repeat them in the navigation panel.
+ */
+export const Workforce = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <article>
+      <Header.Root variant="dark">
+        <Header.Utility contentWidth="wide">
+          <Header.UtilityLink href="#">Knowledge hub</Header.UtilityLink>
+          <Header.UtilityLink href="#">Contact support</Header.UtilityLink>
+        </Header.Utility>
+        <Header.Main contentWidth="wide">
+          <Header.Left hasLeftMargin={false} space="medium">
+            <Header.TeWhatuOraLogo href="#" />
+            <Header.AppName>Application name</Header.AppName>
+            <Header.Nav>
+              <Header.NavItem current href="#">
+                Dashboard
+              </Header.NavItem>
+              <Header.NavItem href="#">Cases</Header.NavItem>
+            </Header.Nav>
+          </Header.Left>
+          <Header.Right hasRightMargin={false}>
+            <Header.Account name="Test User" role="Administrator">
+              <Header.AccountAction onPress={() => {}}>Log out</Header.AccountAction>
+            </Header.Account>
+          </Header.Right>
+          <Header.MenuButton open={isMenuOpen} variant="dark" onToggle={() => setIsMenuOpen(!isMenuOpen)} />
+        </Header.Main>
+      </Header.Root>
+    </article>
+  );
+};
+Workforce.parameters = { controls: { disable: true }, layout: 'fullscreen', chromatic: { viewports: [1280, 1920] } };

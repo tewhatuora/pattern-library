@@ -137,7 +137,9 @@ export const InputField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Inp
 
     const inputEl = multiline && type === 'text' ? 'textarea' : 'input';
 
-    const hasClearButton = Boolean(!disabled && clearable && (isControlled ? value?.length : uncontrolledHasValue));
+    const hasClearButton = Boolean(
+      !disabled && !props.readOnly && clearable && (isControlled ? value?.length : uncontrolledHasValue),
+    );
 
     const inputElement = createElement(inputEl, {
       disabled,

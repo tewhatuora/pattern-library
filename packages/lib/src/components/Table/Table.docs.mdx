@@ -1,0 +1,22 @@
+### Description
+A table of records, with column headings, optional sorting, and room in the cells for text, links, badges and small buttons.
+It uses a native table, so screen readers announce the rows and columns. A table that is wider than its space scrolls
+inside its own box instead of making the whole page scroll sideways, for example at 200% zoom.
+
+Build it from parts: `Table.Root` (with a `label`), `Table.Caption`, `Table.Head`, `Table.Body`, `Table.Row`,
+`Table.HeaderCell` and `Table.Cell`. Use `Table.Message` for an empty or loading table.
+
+### Sorting
+Give a `Table.HeaderCell` a `sort` (`none`, `ascending` or `descending`) and an `onSort` function to make it a sort
+button. Set `sort` on every sortable column, with `none` on the ones the table isn't sorted by. The table does not sort
+anything itself: sort your data, then pass the new `sort` values. Leave both out on columns that can't be sorted.
+
+### When to use it
+Use a table to compare the same details across many records, such as a list of cases with a status and a date.
+
+### When not to use it
+Do not use a table for page layout. Do not use it for a single record: use a list of labels and values. For a long list
+of records, use Pagination with it.
+
+### Related components
+Badge, Button (`size="small"` for row actions), Card, Pagination, TextLink, Loader.

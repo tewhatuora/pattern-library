@@ -25,6 +25,14 @@ export const card = style([
 
 export const variants = styleVariants({
   noShadow: [card, { boxShadow: 'none' }],
-  // The design has no border; the `border` prop opts in, with its colour set inline
-  bordered: [card, { borderWidth: vars.borderWidth.small, borderStyle: 'solid' }],
+  // The design has no border; the `border` prop opts in, with its colour set inline or from the card border token
+  bordered: [
+    card,
+    { borderWidth: vars.borderWidth.small, borderStyle: 'solid', borderColor: vars.color.semantic.card.border },
+  ],
+  // Highlighted card, e.g. the first stat tile on a dashboard. Text inside inherits the light colour.
+  dark: [
+    card,
+    { backgroundColor: vars.color.semantic.card.backgroundDark, color: vars.color.semantic.text.copy.light },
+  ],
 });

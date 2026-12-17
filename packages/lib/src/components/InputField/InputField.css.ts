@@ -72,6 +72,12 @@ export const inputBase = style([
       '&::placeholder': {
         color: vars.color.semantic.text.copy.placeholder,
       },
+      // Read-only fields (native `readOnly`) show a value the user can't change, as a filled box with no border
+      '&[readonly]:not(:disabled)': {
+        backgroundColor: vars.color.semantic.inputs.fields.background.readOnly,
+        borderColor: vars.color.semantic.inputs.fields.background.readOnly,
+        cursor: 'default',
+      },
       '&[aria-invalid="true"]:not([disabled])': {
         borderColor: vars.color.semantic.inputs.fields.border.error,
         boxShadow: `0 0 0 ${rem(1)} ${vars.color.semantic.inputs.fields.border.error}`,

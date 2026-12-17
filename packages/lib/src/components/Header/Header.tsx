@@ -10,10 +10,14 @@ import { ScreenReadersOnly } from '../ScreenReadersOnly/ScreenReadersOnly';
 import TeWhatuOraLogoLight from '../../assets/te-whatu-ora-logo-light.svg?component';
 import TeWhatuOraLogoDark from '../../assets/te-whatu-ora-logo-dark.svg?component';
 
-import type { ContrastVariant } from '../../types';
+import type { ContrastVariant, LinkComponentType } from '../../types';
+import { useText } from '../../hooks/typography';
 
 import * as helpers from '../../css/helpers.css';
+import * as containerStyles from '../Container/Container.css';
 import * as styles from './Header.css';
+
+type ContentWidth = keyof typeof containerStyles.contentWidth;
 
 type HeaderContextType = {
   /** Contrast variant for dark/light UI */
@@ -80,14 +84,34 @@ Header.displayName = HEADER_NAME;
 
 const HEADER_MAIN_NAME = 'HeaderMain';
 
-type HeaderMainProps = ComponentPropsWithoutRef<'div'>;
+type HeaderMainProps = {
+  /** Line the content up with a `Container` of the same `contentWidth` (`wide` = 1440px, `narrow` = 1024px). */
+  contentWidth?: ContentWidth;
+} & ComponentPropsWithoutRef<'div'>;
 
-/** Coloured bar that holds the header content. */
-const HeaderMain = forwardRef<HTMLDivElement, HeaderMainProps>(({ className, ...props }, ref) => {
-  const { variant } = useHeader();
+/**
+ * Coloured bar that holds the header content. With `contentWidth`, the bar stays full width but its content lines up
+ * with a `Container` of the same `contentWidth`.
+ */
+const HeaderMain = forwardRef<HTMLDivElement, HeaderMainProps>(
+  ({ className, contentWidth, children, ...props }, ref) => {
+    const { variant } = useHeader();
 
-  return <div className={clsx(styles.header[variant], className)} ref={ref} {...props} />;
-});
+    if (!contentWidth) {
+      return (
+        <div className={clsx(styles.header[variant], className)} ref={ref} {...props}>
+          {children}
+        </div>
+      );
+    }
+
+    return (
+      <div className={clsx(styles.header[variant], styles.mainBounded, className)} ref={ref} {...props}>
+        <div className={clsx(containerStyles.contentWidth[contentWidth], styles.mainInner)}>{children}</div>
+      </div>
+    );
+  },
+);
 
 HeaderMain.displayName = HEADER_MAIN_NAME;
 
@@ -108,7 +132,7 @@ const HeaderTeWhatuOraLogo = forwardRef<HTMLAnchorElement, HeaderTeWhatuOraLogoP
 
     return (
       <a className={clsx(styles.logo, className)} ref={ref} {...props}>
-        <ScreenReadersOnly>Ministry of Health | Manatū Hauora</ScreenReadersOnly>
+        <ScreenReadersOnly>Health New Zealand | Te Whatu Ora</ScreenReadersOnly>
         <LogoEl />
       </a>
     );
@@ -233,10 +257,192 @@ const HeaderMenuButton = ({ open, onToggle, className, variant, ...props }: Head
 
 HeaderMenuButton.displayName = HEADER_MENU_BUTTON_NAME;
 
+/* -------------------------------------------------------------------------------------------------
+ * HeaderUtility, HeaderUtilityLink
+ * -----------------------------------------------------------------------------------------------*/
+
+type HeaderUtilityProps = PropsWithChildren<{
+  /** Line the links up with a `Container` of the same `contentWidth`. */
+  contentWidth?: ContentWidth;
+  /**
+   * Name of the navigation landmark.
+   * @default 'Utility'
+   */
+  'aria-label'?: string;
+  className?: string;
+}>;
+
+/**
+ * Thin dark bar above `Header.Main` with small text links, e.g. "Knowledge hub" and "Contact support".
+ * Put `Header.UtilityLink` parts inside. Place it inside `Header.Root`, before `Header.Main`.
+ */
+const HeaderUtility = ({ contentWidth, className, children, ...props }: HeaderUtilityProps) => {
+  return (
+    <nav
+      aria-label={props['aria-label'] ?? 'Utility'}
+      className={clsx(styles.utilityBar, contentWidth && styles.utilityBarBounded, className)}
+    >
+      <div className={contentWidth ? containerStyles.contentWidth[contentWidth] : undefined}>
+        <ul className={styles.utilityList}>{children}</ul>
+      </div>
+    </nav>
+  );
+};
+
+HeaderUtility.displayName = 'HeaderUtility';
+
+type HeaderLinkProps = PropsWithChildren<{
+  href: string;
+  /** Component to render instead of an `a`, e.g. a wrapper around a router `<Link>`. It receives `href`. */
+  component?: LinkComponentType;
+  className?: string;
+}>;
+
+/** A plain text link in `Header.Utility`. */
+const HeaderUtilityLink = ({ href, component: LinkComponent = 'a', className, children }: HeaderLinkProps) => {
+  const text = useText({ size: 'small' });
+
+  return (
+    <li>
+      <LinkComponent className={clsx(styles.utilityLink, text, className)} href={href}>
+        {children}
+      </LinkComponent>
+    </li>
+  );
+};
+
+HeaderUtilityLink.displayName = 'HeaderUtilityLink';
+
+/* -------------------------------------------------------------------------------------------------
+ * HeaderAppName
+ * -----------------------------------------------------------------------------------------------*/
+
+type HeaderAppNameProps = PropsWithChildren<{ className?: string }>;
+
+/** Name of the app beside the logo, after a thin divider. Shown in small capitals. */
+const HeaderAppName = ({ className, children }: HeaderAppNameProps) => {
+  const text = useText({ size: 'xsmall', weight: 'bold' });
+
+  return <span className={clsx(styles.appName, text, className)}>{children}</span>;
+};
+
+HeaderAppName.displayName = 'HeaderAppName';
+
+/* -------------------------------------------------------------------------------------------------
+ * HeaderNav, HeaderNavItem
+ * -----------------------------------------------------------------------------------------------*/
+
+type HeaderNavProps = PropsWithChildren<{
+  /**
+   * Name of the navigation landmark.
+   * @default 'Main'
+   */
+  'aria-label'?: string;
+  className?: string;
+}>;
+
+/**
+ * Main navigation links inside the header bar, from the desktop breakpoint (1024px) up. Below that, put the same
+ * links in the navigation panel opened by `Header.MenuButton`. Put `Header.NavItem` parts inside.
+ */
+const HeaderNav = ({ className, children, ...props }: HeaderNavProps) => {
+  return (
+    <Box
+      aria-label={props['aria-label'] ?? 'Main'}
+      as="nav"
+      className={clsx(styles.navWrapper, className)}
+      display={{ mobile: 'none', desktop: 'flex' }}
+    >
+      <ul className={styles.nav}>{children}</ul>
+    </Box>
+  );
+};
+
+HeaderNav.displayName = 'HeaderNav';
+
+type HeaderNavItemProps = HeaderLinkProps & {
+  /** Marks the link as the current page: underlined, with `aria-current="page"`. */
+  current?: boolean;
+};
+
+/** A link in `Header.Nav`. */
+const HeaderNavItem = ({ href, current, component: LinkComponent = 'a', className, children }: HeaderNavItemProps) => {
+  const text = useText({ size: 'small', weight: 'bold' });
+
+  return (
+    <li>
+      <LinkComponent
+        aria-current={current ? 'page' : undefined}
+        className={clsx(styles.navLink, text, className)}
+        href={href}
+      >
+        {children}
+      </LinkComponent>
+    </li>
+  );
+};
+
+HeaderNavItem.displayName = 'HeaderNavItem';
+
+/* -------------------------------------------------------------------------------------------------
+ * HeaderAccount, HeaderAccountAction
+ * -----------------------------------------------------------------------------------------------*/
+
+type HeaderAccountProps = PropsWithChildren<{
+  /** Signed-in person's name. */
+  name: string;
+  /** Their role, shown under the name. */
+  role?: string;
+  className?: string;
+}>;
+
+/**
+ * Signed-in person's name and role, with actions such as Log out (`Header.AccountAction`) as children.
+ * Usually inside `Header.Right`, which is hidden below 1024px, so repeat it in the navigation panel.
+ */
+const HeaderAccount = ({ name, role, className, children }: HeaderAccountProps) => {
+  const nameText = useText({ size: 'small', weight: 'bold' });
+  const roleText = useText({ size: 'xsmall' });
+
+  return (
+    <Stack alignItems="center" className={className} horizontal space="small">
+      <span className={styles.account}>
+        <span className={nameText}>{name}</span>
+        {!!role && <span className={roleText}>{role}</span>}
+      </span>
+      {children}
+    </Stack>
+  );
+};
+
+HeaderAccount.displayName = 'HeaderAccount';
+
+type HeaderAccountActionProps = PropsWithChildren<Omit<ButtonRootProps, 'children'>>;
+
+/** Outlined button for an account action, e.g. Log out. Takes the header's text colour. */
+const HeaderAccountAction = ({ className, children, ...props }: HeaderAccountActionProps) => {
+  const text = useText({ size: 'small', weight: 'bold' });
+
+  return (
+    <ButtonRoot className={clsx(styles.accountAction, text, className)} {...props}>
+      {children}
+    </ButtonRoot>
+  );
+};
+
+HeaderAccountAction.displayName = 'HeaderAccountAction';
+
 /* -----------------------------------------------------------------------------------------------*/
 
 const Root = Header;
 const Main = HeaderMain;
+const Utility = HeaderUtility;
+const UtilityLink = HeaderUtilityLink;
+const AppName = HeaderAppName;
+const Nav = HeaderNav;
+const NavItem = HeaderNavItem;
+const Account = HeaderAccount;
+const AccountAction = HeaderAccountAction;
 const Left = HeaderLeft;
 const Right = HeaderRight;
 const Logo = HeaderLogo;
@@ -252,6 +458,13 @@ export {
   HeaderLogo,
   HeaderTeWhatuOraLogo,
   HeaderMenuButton,
+  HeaderUtility,
+  HeaderUtilityLink,
+  HeaderAppName,
+  HeaderNav,
+  HeaderNavItem,
+  HeaderAccount,
+  HeaderAccountAction,
   //
   Root,
   Main,
@@ -260,10 +473,24 @@ export {
   Logo,
   TeWhatuOraLogo,
   MenuButton,
+  Utility,
+  UtilityLink,
+  AppName,
+  Nav,
+  NavItem,
+  Account,
+  AccountAction,
 };
 export type {
   HeaderProps,
   HeaderMainProps,
+  HeaderUtilityProps,
+  HeaderLinkProps,
+  HeaderAppNameProps,
+  HeaderNavProps,
+  HeaderNavItemProps,
+  HeaderAccountProps,
+  HeaderAccountActionProps,
   HeaderLeftProps,
   HeaderRightProps,
   HeaderLogoProps,

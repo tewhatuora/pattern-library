@@ -286,3 +286,15 @@ MoreThanSevenImprintItemsShouldThrowError.parameters = { chromatic: { disableSna
 MoreThanSevenImprintItemsShouldThrowError.args = {
   imprintItems: [...imprintItems, ...imprintItems, ...imprintItems],
 };
+
+/** Workforce apps: `layout="compact"`, lined up with `Container contentWidth="wide"` */
+export const Workforce = (args: FooterProps) => (
+  <article>
+    <Footer {...args} contentWidth="wide" layout="compact" legalCopy="© Health New Zealand | Te Whatu Ora" />
+  </article>
+);
+Workforce.parameters = {
+  controls: { include: ['variant'] },
+  layout: 'fullscreen',
+  chromatic: { viewports: [1280, 1920] },
+};

@@ -148,7 +148,7 @@ export const InputLabel = ({
     <Box className={styles.wrapper}>
       <Box as={as} className={styles.labelElement} htmlFor={htmlFor || labelProps?.htmlFor} id={labelProps?.id}>
         <Text className={clsx(styles.labelText, state && styles.labels[state])} weight="bold">
-          {label} {!!required && '*'}
+          {label} {!!required && <span className={styles.requiredMarker}>*</span>}
         </Text>
         {!!subheading && (
           <Text className={clsx(styles.subheading, state && styles.labels[state])} size="small">

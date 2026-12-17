@@ -15,8 +15,16 @@ type Color = Exclude<keyof typeof vars.color, 'semantic'>;
 export type CardProps = {
   /** Removes the box-shadow. */
   noShadow?: boolean;
-  /** Colour token name from the theme, e.g. `'primary25'`, draws a border in that colour. Without it the card has no border. */
-  border?: Color;
+  /**
+   * Draws a border. `true` uses the theme's card border colour; a colour token name, e.g. `'primary25'`, uses that
+   * colour. Without it the card has no border.
+   */
+  border?: Color | true;
+  /**
+   * `dark` fills the card with the theme's dark card colour and makes its text light, e.g. for a highlighted stat tile.
+   * @default 'default'
+   */
+  tone?: 'default' | 'dark';
   /** Additional CSS className. (Use `__patternlibrary__` for an example) */
   className?: string;
 } & Pick<JSX.IntrinsicElements['div'], 'children'>;
@@ -29,20 +37,30 @@ export type CardProps = {
  *   <Text>Card content</Text>
  * </Card>
  */
-export const Card = ({ noShadow = false, border, children, className }: PropsWithChildren<CardProps>) => {
+export const Card = ({
+  noShadow = false,
+  border,
+  tone = 'default',
+  children,
+  className,
+}: PropsWithChildren<CardProps>) => {
   const cardClassNames = useMemo(() => {
     return clsx(
       styles.card,
       {
         [styles.variants.noShadow]: noShadow,
         [styles.variants.bordered]: !!border,
+        [styles.variants.dark]: tone === 'dark',
       },
       className,
     );
-  }, [noShadow, border, className]);
+  }, [noShadow, border, tone, className]);
+
+  // A named colour is set inline; `true` keeps the card border token from the stylesheet
+  const borderStyle = border && border !== true ? { borderColor: vars.color[border] } : undefined;
 
   return (
-    <Box as="div" className={cardClassNames} style={border ? { borderColor: vars.color[border] } : undefined}>
+    <Box as="div" className={cardClassNames} style={borderStyle}>
       {children}
     </Box>
   );

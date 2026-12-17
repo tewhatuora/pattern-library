@@ -1,6 +1,6 @@
 import { withThemeFromJSXProvider } from '@storybook/addon-themes';
 
-import { neutral, webSelfService } from '@healthnz/pattern-library-themes';
+import { neutral, webSelfService, workforce } from '@healthnz/pattern-library-themes';
 
 import { ThemeProvider } from '../packages/lib/src';
 
@@ -14,8 +14,9 @@ const decorators = [
     themes: {
       ['Neutral']: neutral,
       ['Web Self-Service']: webSelfService,
+      ['Workforce']: workforce,
     },
-    defaultTheme: 'Web Self-Service',
+    defaultTheme: 'Workforce',
     Provider: ThemeProvider,
   }),
 ];
@@ -33,6 +34,9 @@ const preview = {
       storySort: {
         order: [
           'Overview',
+          // Whole pages, straight after the overview: the most useful starting point (workforce review, item 13)
+          'Templates',
+          ['Sign in', 'Dashboard', 'Detail', 'Form', 'Content page'],
           'Themes',
           'Transactional Components',
           [
@@ -59,6 +63,8 @@ const preview = {
             'RadioGroup', // RadioButton
             'InputSearch', // Search
             'Tabs', // Tab
+            'Table',
+            'SummaryList',
             'Tag',
             'TextLink', // Text link
             'TextLinkButton',
@@ -69,7 +75,9 @@ const preview = {
           'Content Components',
           'Patterns',
           [
+            'ActivityTimeline',
             'AnchorLink',
+            'ContentsList',
             'Dialog',
             'FeatureTile',
             'Footer',
@@ -81,12 +89,12 @@ const preview = {
             'List',
             'PersonSelector',
             'Navigation',
+            'StepTracker',
           ],
           // Not in the Figma library
           'Components',
           'Layout',
           'Typography',
-          'Templates',
         ],
       },
     },

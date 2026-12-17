@@ -78,6 +78,26 @@ export const buttonVariants = {
         },
       }),
     ]),
+    // Text-only action beside other buttons, e.g. Cancel in a form button group: the secondary button's text
+    // colour, underlined only on hover
+    plain: style({
+      display: 'inline-flex',
+      height: 'auto',
+      color: vars.color.semantic.button.secondary.content.normal,
+      textDecoration: 'none',
+      borderRadius: calc.divide(vars.borderRadius.topLeft.button, 2),
+      ':hover': {
+        color: vars.color.semantic.button.secondary.content.normal,
+        textDecoration: 'underline',
+      },
+      selectors: {
+        '&[disabled], &[disabled]:hover': {
+          color: vars.color.semantic.button.secondary.content.disabled,
+          textDecoration: 'none',
+        },
+        ...getFocusSelectors(vars.color.semantic.button.secondary.highlight.focus),
+      },
+    }),
     primary: [
       filled,
       {
@@ -188,7 +208,6 @@ export const button = recipe({
       transitionTimingFunction: 'inOut',
     }),
     {
-      width: '100%',
       borderTopLeftRadius: vars.borderRadius.topLeft.button,
       borderTopRightRadius: vars.borderRadius.topRight.button,
       borderBottomRightRadius: vars.borderRadius.bottomRight.button,
@@ -208,28 +227,67 @@ export const button = recipe({
         },
       },
       tablet: {
-        maxWidth: rem(396),
         vars: {
           [gapVar]: vars.space.xsmall.tablet,
         },
       },
     }),
   ]),
-  variants: buttonVariants,
-  // The base styles are generated after the variants, so they win over them. These undo the base's full-width,
-  // bordered button for the link variant.
-  compoundVariants: [
-    {
-      variants: { variant: 'link' },
-      style: {
-        width: 'auto',
-        maxWidth: 'none',
-        borderWidth: 0,
-      },
+  // `width` and `size` are written inline, so the recipe emits them after `base` and after the `variant` styles above:
+  // they win over both. `size` comes last so the small padding beats the auto-width padding.
+  variants: {
+    ...buttonVariants,
+    width: {
+      // Full width on mobile, up to 396px from tablet up (the original behaviour)
+      full: responsiveStyle({
+        mobile: { width: '100%' },
+        tablet: { width: '100%', maxWidth: rem(396) },
+      }),
+      // As wide as the label, as in workforce screens
+      // `fit-content`, not `auto`: the button is a flex container, so `auto` would still fill its parent
+      auto: responsiveStyle({
+        mobile: { width: 'fit-content', maxWidth: 'none', paddingInline: vars.space.medium.mobile },
+        // Keep the label on one line from tablet up, so a row of buttons doesn't squeeze them; mobile can wrap
+        tablet: {
+          width: 'fit-content',
+          maxWidth: 'none',
+          paddingInline: vars.space.medium.tablet,
+          whiteSpace: 'nowrap',
+        },
+      }),
     },
-  ],
+    size: {
+      medium: {},
+      // Compact, for table rows and dense toolbars. 32px high (the large spacing step on mobile)
+      // Set at both breakpoints: vanilla-extract emits media rules last, so a mobile-only value would lose to the
+      // medium size's tablet height
+      small: responsiveStyle({
+        mobile: {
+          minHeight: vars.space.large.mobile,
+          paddingBlock: calc.divide(vars.space.xsmall.mobile, 2),
+          paddingInline: vars.space.small.mobile,
+        },
+        tablet: {
+          minHeight: vars.space.large.mobile,
+          paddingBlock: calc.divide(vars.space.xsmall.mobile, 2),
+          paddingInline: vars.space.small.mobile,
+        },
+      }),
+    },
+  },
+  // Undo the bordered, padded button for the link variant
+  // Undo the bordered, padded button for the text-only variants. Set at both breakpoints for the same reason as `small`
+  compoundVariants: (['link', 'plain'] as const).map((variant) => ({
+    variants: { variant },
+    style: responsiveStyle({
+      mobile: { width: 'auto', maxWidth: 'none', borderWidth: 0, minHeight: 'auto', padding: 0 },
+      tablet: { width: 'auto', maxWidth: 'none', borderWidth: 0, minHeight: 'auto', padding: 0 },
+    }),
+  })),
   defaultVariants: {
     variant: 'primary',
+    width: 'full',
+    size: 'medium',
   },
 });
 

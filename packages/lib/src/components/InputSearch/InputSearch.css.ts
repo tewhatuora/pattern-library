@@ -82,3 +82,9 @@ export const button = style([
     },
   }),
 ]);
+
+// Without the search button the input carries all four corners
+export const inputAlone = style({
+  borderTopRightRadius: vars.borderRadius.topRight.inputs,
+  borderBottomRightRadius: vars.borderRadius.bottomRight.inputs,
+});

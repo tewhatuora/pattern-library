@@ -69,10 +69,10 @@ export const inlineIcon = recipe({
   variants: {
     iconPosition: {
       left: {
-        marginRight: '0.5rem',
+        marginRight: vars.space.xsmall.mobile,
       },
       right: {
-        marginLeft: '0.5rem',
+        marginLeft: vars.space.xsmall.mobile,
       },
     },
     noVisited: {

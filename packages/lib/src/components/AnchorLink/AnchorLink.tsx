@@ -39,6 +39,11 @@ export type AnchorLinkProps = {
   noVisited?: boolean;
   /** Underlines the link at rest. By default it is underlined only on hover and focus. */
   showUnderline?: boolean;
+  /**
+   * Never underlines at rest, only on hover, at any width. For lists of links, such as an "On this page" contents
+   * list. Don't use it for links inside running text.
+   */
+  hideUnderline?: boolean;
 } & AriaLinkOptions &
   AnchorHTMLAttributes<HTMLAnchorElement>;
 
@@ -58,6 +63,7 @@ export const AnchorLink = forwardRef<HTMLAnchorElement, PropsWithChildren<Anchor
       noVisited = false,
       className,
       showUnderline = false,
+      hideUnderline = false,
       component: LinkComponent,
       children,
       ...rest
@@ -71,7 +77,7 @@ export const AnchorLink = forwardRef<HTMLAnchorElement, PropsWithChildren<Anchor
     // mergeProps chains any handlers both define, rather than one replacing the other
     const props = {
       ...mergeProps(withoutLinkOptions(rest), linkProps),
-      className: clsx(textStyles, styles.link({ noVisited, underline: showUnderline }), className),
+      className: clsx(textStyles, styles.link({ noVisited, underline: showUnderline, hideUnderline }), className),
       // `to` is the documented prop; fall back to a plain `href` so it isn't overwritten with undefined
       href: to ?? rest.href,
       rel: rest.target === '_blank' ? 'noopener noreferrer' : rest.rel,

@@ -43,6 +43,24 @@ export const linkVariants = {
     },
     false: {},
   },
+  // No underline at rest at any width (the base underlines from tablet up), only on hover. For link lists such as
+  // an "On this page" contents list, where every item is clearly a link
+  hideUnderline: {
+    true: [
+      responsiveStyle({
+        mobile: { textDecoration: 'none' },
+        tablet: { textDecoration: 'none' },
+      }),
+      {
+        selectors: {
+          '&&:hover': {
+            textDecoration: 'underline',
+          },
+        },
+      },
+    ],
+    false: {},
+  },
 };
 
 export const link = recipe({

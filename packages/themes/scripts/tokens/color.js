@@ -3,7 +3,7 @@ import { camelCaseKey } from '../utils/tokenKey.js';
 /**
  * Format color tokens
  * Palette tokens are flattened to camelCase keys, e.g. `primary.100` => `primary100`,
- * `core.dark blue` => `coreDarkBlue`. Semantic tokens keep their nested structure.
+ * `neutral.75` => `neutral75`. Semantic tokens keep their nested structure.
  * @param {Object} tokens Color tokens
  * @return {Object} Formatted color tokens
  */

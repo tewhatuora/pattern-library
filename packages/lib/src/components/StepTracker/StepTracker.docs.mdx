@@ -1,0 +1,23 @@
+### Description
+Shows where the user is in a series of steps, and which steps are done. Each step has a marker: an outlined number
+for a step not started, a filled number for the current step, and a tick for a completed one. A line joins the markers.
+
+- `orientation="horizontal"` (default): numbered steps in a row with the labels below, for the steps of a form. It
+  fills the width of its container: the first step starts at the left edge, the last ends at the right edge, and the
+  steps in between are evenly spaced. To line it up with cards below, inset it by the card padding. Put it in a white
+  `PageSection` under the header.
+- `orientation="vertical"`: steps down the page with a description under each label, for the stages of a case, for
+  example in a "Next action" card.
+
+It's a numbered list, and each step's status is announced to screen reader users. The current step has
+`aria-current="step"`.
+
+### When to use it
+Use a step tracker for a task split into a few steps, or a record that moves through fixed stages.
+
+### When not to use it
+Do not use it as navigation: the steps aren't links. Do not use it for more than about six steps, or for a list of
+events: use ActivityTimeline.
+
+### Related components
+ActivityTimeline, PageSection, Card.

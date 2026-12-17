@@ -16,6 +16,15 @@ export const tabletContainer: StyleRule = {
   marginRight: rem(120),
 };
 
+/**
+ * Maximum content widths for `Container`'s `maxWidth` option. Layout constants, not theme tokens: they're the same in
+ * every theme. `wide` is for dashboards and detail pages, `narrow` for forms, so rows of fields stay easy to scan.
+ */
+export const CONTENT_MAX_WIDTH = {
+  wide: rem(1440),
+  narrow: rem(1024),
+} as const;
+
 export const mobileRow: StyleRule = {
   display: 'flex',
   flexDirection: 'column',

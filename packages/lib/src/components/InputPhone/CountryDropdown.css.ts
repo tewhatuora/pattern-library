@@ -38,7 +38,7 @@ export const countryDropdown = style([
     mobile: {
       width: calc(vars.space.small.mobile) // left padding
         .add(COUNTRY_FLAG_WIDTH.mobile) // + flag width
-        .add(rem(8)) // + gap
+        .add(vars.space.xsmall.mobile) // + gap
         .add(vars.space.small.mobile) // + icon width (functional)
         .add(vars.space.small.mobile) // + right padding
         .toString(),
@@ -46,7 +46,7 @@ export const countryDropdown = style([
     tablet: {
       width: calc(vars.space.xsmall.tablet) // left padding
         .add(COUNTRY_FLAG_WIDTH.tablet) // + flag width
-        .add(rem(8)) // + gap
+        .add(vars.space.xsmall.mobile) // + gap
         .add(vars.space.small.tablet) // + icon width (functional)
         .add(vars.space.xsmall.tablet) // + right padding
         .toString(),
